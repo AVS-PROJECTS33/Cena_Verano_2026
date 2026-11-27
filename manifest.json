@@ -2,7 +2,7 @@
   "name": "Bingo y Ruleta",
   "short_name": "Bingo y Ruleta",
   "description": "Juego de Bingo (Clásico y Cantinela) y Ruleta de Sorteos con modo 100% sin conexión",
-  "start_url": "./cenaverano.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0f172a",
