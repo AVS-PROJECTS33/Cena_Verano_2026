@@ -219,6 +219,190 @@
                 box-shadow: 0 0 20px rgba(34, 197, 94, 0.8), 0 0 35px rgba(34, 197, 94, 0.3);
             }
         }
+
+        /* Fondo Casino Oscurecido para Moneda y Cartas */
+        .bg-casino-dark {
+            background-image: linear-gradient(rgba(6, 10, 22, 0.55), rgba(6, 10, 22, 0.72)), url('assets/fondo_casino.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            transition: background-image 0.5s ease;
+        }
+
+        /* ==========================================
+           ESTILOS MONEDA 3D (CARA O CRUZ)
+           ========================================== */
+        .coin-scene {
+            perspective: 1200px;
+            width: 34vh;
+            height: 34vh;
+            min-width: 210px;
+            min-height: 210px;
+            max-width: 310px;
+            max-height: 310px;
+        }
+
+        .coin-jump-wrap {
+            width: 100%;
+            height: 100%;
+            will-change: transform;
+        }
+
+        .coin-jump-wrap.tossing {
+            animation: coin-arc 2.1s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+        }
+
+        @keyframes coin-arc {
+            0% { transform: translateY(0) scale(1); }
+            38% { transform: translateY(-70px) scale(1.18); }
+            82% { transform: translateY(6px) scale(0.96); }
+            92% { transform: translateY(-8px) scale(1.03); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        .coin-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 2.1s cubic-bezier(0.18, 0.88, 0.28, 1);
+        }
+
+        .coin-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                0 22px 50px rgba(0, 0, 0, 0.75),
+                inset 0 6px 14px rgba(255, 255, 255, 0.55),
+                inset 0 -8px 18px rgba(120, 53, 15, 0.75);
+        }
+
+        .coin-front {
+            background: radial-gradient(circle at 30% 25%, #fef9c3 0%, #facc15 35%, #d97706 78%, #92400e 100%);
+            border: 8px solid #fef08a;
+        }
+
+        .coin-back {
+            background: radial-gradient(circle at 30% 25%, #e2e8f0 0%, #cbd5e1 35%, #64748b 78%, #334155 100%);
+            border: 8px solid #f1f5f9;
+            transform: rotateY(180deg);
+        }
+
+        .coin-inner-ring {
+            position: absolute;
+            inset: 14px;
+            border-radius: 50%;
+            border: 3px dashed rgba(255, 255, 255, 0.45);
+            pointer-events: none;
+        }
+
+        .coin-shadow {
+            width: 24vh;
+            height: 24px;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, transparent 70%);
+            margin-top: 14px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .coin-shadow.tossing {
+            animation: coin-shadow-arc 2.1s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+        }
+
+        @keyframes coin-shadow-arc {
+            0% { transform: scale(1); opacity: 0.75; }
+            38% { transform: scale(0.55); opacity: 0.28; }
+            85% { transform: scale(1.06); opacity: 0.82; }
+            100% { transform: scale(1); opacity: 0.75; }
+        }
+
+        /* ==========================================
+           ESTILOS CARTAS 3D (MAYOR O MENOR)
+           ========================================== */
+        .card-scene {
+            perspective: 1200px;
+            width: 24vh;
+            height: 34.5vh;
+            min-width: 170px;
+            min-height: 245px;
+            max-width: 240px;
+            max-height: 345px;
+        }
+
+        .playing-card-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.65s cubic-bezier(0.32, 1.25, 0.58, 1);
+        }
+
+        .playing-card-3d.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .playing-card-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 1.25rem;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        .playing-card-back {
+            background:
+                repeating-linear-gradient(45deg, rgba(250, 204, 21, 0.14) 0px, rgba(250, 204, 21, 0.14) 4px, transparent 4px, transparent 14px),
+                repeating-linear-gradient(-45deg, rgba(250, 204, 21, 0.14) 0px, rgba(250, 204, 21, 0.14) 4px, transparent 4px, transparent 14px),
+                radial-gradient(circle at center, #b91c1c 0%, #7f1d1d 65%, #450a0a 100%);
+            border: 6px solid #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .playing-card-front {
+            background: linear-gradient(155deg, #ffffff 0%, #f8fafc 60%, #e2e8f0 100%);
+            border: 5px solid #e2e8f0;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 14px 16px;
+        }
+
+        .playing-card-static {
+            width: 100%;
+            height: 100%;
+            border-radius: 1.25rem;
+            background: linear-gradient(155deg, #ffffff 0%, #f8fafc 60%, #e2e8f0 100%);
+            border: 5px solid #facc15;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.7), 0 0 28px rgba(250, 204, 21, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 14px 16px;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card-suit-red { color: #dc2626; }
+        .card-suit-black { color: #0f172a; }
+
+        .result-banner-pop {
+            animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
     </style>
 </head>
 
@@ -243,10 +427,23 @@
                 <path stroke-linecap="round"
                     d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21M5.64 5.64l4.6 4.6M13.76 13.76l4.6 4.6M18.36 5.64l-4.6 4.6M10.24 13.76l-4.6 4.6" />
             </svg>
+            <!-- Icono Moneda -->
+            <svg id="header-icon-moneda" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5.5" stroke-dasharray="3 2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5v7M9.5 11h5" />
+            </svg>
+            <!-- Icono Cartas -->
+            <svg id="header-icon-cartas" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="3" width="12" height="18" rx="2.5" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5l2.5 3.5-2.5 3.5-2.5-3.5L12 8.5z" fill="currentColor" />
+            </svg>
             <span id="header-game-title">BINGO</span>
         </div>
-        <div class="flex gap-4">
-            <button onclick="openSettingsModal()"
+        <div class="flex gap-3 items-center">
+            <button id="btn-ajustes-bingo" onclick="openSettingsModal()"
                 class="px-4 py-2 rounded-full font-bold transition-colors bg-gray-800 border border-gray-600 text-gray-300 hover:bg-gray-700 hover:text-white flex items-center gap-2 shadow-md">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                     <path fill-rule="evenodd"
@@ -268,13 +465,16 @@
                 </svg>
                 📱 Cartones
             </button>
-            <button onclick="switchView('bingo')" id="tab-bingo"
-                class="px-6 py-2 rounded-full font-bold transition-colors bg-blue-600/90 text-white hover:bg-blue-500 shadow-md">
-                Jugar al Bingo
-            </button>
-            <button onclick="switchView('sorteo')" id="tab-sorteo"
-                class="px-6 py-2 rounded-full font-bold transition-colors bg-gray-800/80 text-gray-200 hover:bg-gray-700 shadow-md">
-                Sorteo / Ruleta
+            <!-- BOTÓN MENÚ DE JUEGOS -->
+            <button onclick="openGamesModal()" id="btn-open-games"
+                class="px-6 py-2 rounded-full font-black tracking-wide transition-all bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-black shadow-[0_0_20px_rgba(250,204,21,0.35)] flex items-center gap-2 transform active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+                Juegos
             </button>
         </div>
     </header>
@@ -474,6 +674,222 @@
                 <span id="ticker-name"
                     class="font-black text-white uppercase tracking-wide drop-shadow-md transition-colors whitespace-nowrap leading-none"
                     style="font-size: 2.75rem;">---</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         CONTENEDOR MONEDA 3D (CARA O CRUZ)
+         ========================================== -->
+    <main id="view-moneda" class="flex-1 h-[90vh] hidden-view flex flex-col items-center justify-between p-6 md:p-8 relative z-10 overflow-hidden">
+
+        <!-- Barra superior de estadísticas -->
+        <div class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-4 bg-black/55 backdrop-blur-md border border-yellow-500/35 rounded-2xl px-6 py-3 shadow-xl">
+            <div class="flex items-center gap-5">
+                <div class="text-center">
+                    <div class="text-[11px] uppercase tracking-widest text-gray-400 font-bold">Ronda</div>
+                    <div id="coin-round" class="text-2xl font-black text-yellow-400">0</div>
+                </div>
+                <div class="h-8 w-px bg-gray-700"></div>
+                <div class="flex items-center gap-4 text-sm md:text-base font-bold">
+                    <span class="text-yellow-300">👑 Caras: <span id="coin-heads-count" class="text-white font-black">0</span></span>
+                    <span class="text-slate-300">✦ Cruces: <span id="coin-tails-count" class="text-white font-black">0</span></span>
+                </div>
+            </div>
+            <button onclick="resetCoinGame()" class="px-4 py-2 rounded-xl bg-red-600/85 hover:bg-red-500 text-white font-bold text-sm transition-colors flex items-center gap-1.5 border border-red-400/40 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                Reiniciar rondas
+            </button>
+        </div>
+
+        <!-- Zona central: Tarjetas de postura + Moneda 3D gigante -->
+        <div class="w-full max-w-6xl flex-1 flex items-center justify-center gap-6 md:gap-12 my-2">
+
+            <!-- Guía CARA -->
+            <div id="coin-card-heads" class="hidden md:flex flex-col items-center justify-center w-64 p-6 rounded-3xl bg-black/55 border-2 border-yellow-500/40 backdrop-blur-md text-center transition-all duration-300 shadow-xl">
+                <div class="text-5xl mb-2">👑</div>
+                <div class="text-3xl font-black text-yellow-400 tracking-wider">CARA</div>
+                <div class="mt-2 text-sm text-gray-300 font-semibold bg-yellow-500/15 border border-yellow-400/30 rounded-full px-4 py-1">Manos en la cabeza</div>
+            </div>
+
+            <!-- Moneda 3D -->
+            <div class="flex flex-col items-center justify-center">
+                <div class="coin-scene">
+                    <div id="coin-jump-wrap" class="coin-jump-wrap">
+                        <div id="coin-3d" class="coin-3d">
+                            <!-- CARA -->
+                            <div class="coin-face coin-front">
+                                <div class="coin-inner-ring"></div>
+                                <div class="text-6xl md:text-7xl drop-shadow-md select-none">👑</div>
+                                <div class="text-4xl md:text-5xl font-black text-amber-950 tracking-widest mt-1 drop-shadow-sm">CARA</div>
+                            </div>
+                            <!-- CRUZ -->
+                            <div class="coin-face coin-back">
+                                <div class="coin-inner-ring"></div>
+                                <div class="text-6xl md:text-7xl drop-shadow-md select-none text-slate-900">✦</div>
+                                <div class="text-4xl md:text-5xl font-black text-slate-900 tracking-widest mt-1 drop-shadow-sm">CRUZ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="coin-shadow" class="coin-shadow"></div>
+            </div>
+
+            <!-- Guía CRUZ -->
+            <div id="coin-card-tails" class="hidden md:flex flex-col items-center justify-center w-64 p-6 rounded-3xl bg-black/55 border-2 border-slate-400/40 backdrop-blur-md text-center transition-all duration-300 shadow-xl">
+                <div class="text-5xl mb-2 text-slate-200">✦</div>
+                <div class="text-3xl font-black text-slate-200 tracking-wider">CRUZ</div>
+                <div class="mt-2 text-sm text-gray-300 font-semibold bg-slate-500/20 border border-slate-400/30 rounded-full px-4 py-1">Manos en la cintura</div>
+            </div>
+
+        </div>
+
+        <!-- Resultado + Botón lanzar + Historial -->
+        <div class="w-full max-w-4xl flex flex-col items-center gap-4">
+            <div id="coin-result-banner" class="h-14 flex items-center justify-center">
+                <span class="text-2xl md:text-3xl font-black text-gray-300 uppercase tracking-widest bg-black/45 px-8 py-2 rounded-full border border-gray-600/50 backdrop-blur-sm">
+                    ¡Todos en pie! Elige Cara o Cruz
+                </span>
+            </div>
+
+            <button id="btn-flip-coin" onclick="flipCoin()"
+                class="w-full max-w-md bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 text-black font-black py-4 px-10 rounded-full text-2xl md:text-3xl uppercase tracking-wider shadow-[0_0_35px_rgba(250,204,21,0.5)] transition-all transform active:scale-95 border-4 border-yellow-200">
+                🪙 LANZAR MONEDA
+            </button>
+
+            <!-- Historial visual -->
+            <div class="w-full bg-black/50 border border-gray-700/60 rounded-2xl px-4 py-2.5 backdrop-blur-md flex items-center gap-3 overflow-x-auto min-h-[52px]">
+                <span class="text-xs uppercase font-bold text-gray-400 shrink-0">Historial:</span>
+                <div id="coin-history" class="flex items-center gap-2">
+                    <span class="text-xs text-gray-500 italic">Aún no hay tiradas...</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         CONTENEDOR MAYOR O MENOR (CARTAS DE CASINO)
+         ========================================== -->
+    <main id="view-cartas" class="flex-1 h-[90vh] hidden-view flex flex-col items-center justify-between p-5 md:p-7 relative z-10 overflow-hidden">
+
+        <!-- Barra superior: Modo + Racha + Récord + Mazo + Reiniciar -->
+        <div class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-3 bg-black/60 backdrop-blur-md border border-yellow-500/35 rounded-2xl px-5 py-3 shadow-xl">
+            <div class="flex items-center gap-3 flex-wrap">
+                <button id="btn-card-mode" onclick="toggleCardGameMode()"
+                    class="px-4 py-2 rounded-xl font-bold text-sm bg-purple-600/90 hover:bg-purple-500 text-white border border-purple-400/50 transition-colors shadow-md">
+                    Modo: Concursante (Racha)
+                </button>
+                <div class="flex items-center gap-4 text-sm md:text-base font-bold bg-gray-900/70 px-4 py-1.5 rounded-xl border border-gray-700/60">
+                    <span id="card-streak-wrap" class="text-emerald-400">🔥 Racha: <span id="card-streak" class="text-white font-black text-lg">0</span></span>
+                    <span id="card-best-wrap" class="text-yellow-400">🏆 Récord: <span id="card-best" class="text-white font-black text-lg">0</span></span>
+                    <span class="text-gray-300">🃏 Mazo: <span id="card-deck-count" class="text-white font-black">51</span>/52</span>
+                </div>
+            </div>
+            <button onclick="resetCardGame()" class="px-4 py-2 rounded-xl bg-red-600/85 hover:bg-red-500 text-white font-bold text-sm transition-colors flex items-center gap-1.5 border border-red-400/40 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                Nueva baraja
+            </button>
+        </div>
+
+        <!-- Zona central: Carta Actual vs Siguiente Carta 3D -->
+        <div class="w-full max-w-5xl flex-1 flex flex-col items-center justify-center gap-5">
+
+            <div class="flex items-center justify-center gap-6 md:gap-14">
+
+                <!-- CARTA ACTUAL -->
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-xs md:text-sm font-black uppercase tracking-widest text-yellow-400 bg-black/60 px-4 py-1 rounded-full border border-yellow-500/40">Carta Actual</span>
+                    <div class="card-scene">
+                        <div id="card-current-box" class="playing-card-static">
+                            <div class="flex flex-col items-start leading-none">
+                                <span id="card-cur-rank-top" class="text-4xl font-black card-suit-red">7</span>
+                                <span id="card-cur-suit-top" class="text-2xl card-suit-red">♥</span>
+                            </div>
+                            <div id="card-cur-center" class="text-8xl text-center select-none card-suit-red leading-none">♥</div>
+                            <div class="flex flex-col items-end leading-none rotate-180">
+                                <span id="card-cur-rank-bot" class="text-4xl font-black card-suit-red">7</span>
+                                <span id="card-cur-suit-bot" class="text-2xl card-suit-red">♥</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FLECHA CENTRAL / RESULTADO -->
+                <div class="flex flex-col items-center justify-center w-24 md:w-36 text-center">
+                    <div id="card-vs-badge" class="text-4xl md:text-5xl font-black text-yellow-400 drop-shadow-lg">VS</div>
+                </div>
+
+                <!-- SIGUIENTE CARTA (3D FLIP) -->
+                <div class="flex flex-col items-center gap-2">
+                    <span class="text-xs md:text-sm font-black uppercase tracking-widest text-gray-300 bg-black/60 px-4 py-1 rounded-full border border-gray-600/60">Siguiente Carta</span>
+                    <div class="card-scene">
+                        <div id="card-next-3d" class="playing-card-3d">
+                            <!-- REVERSO CASINO -->
+                            <div class="playing-card-face playing-card-back">
+                                <div class="w-[82%] h-[86%] border-2 border-yellow-400/70 rounded-xl flex items-center justify-center bg-black/20">
+                                    <span class="text-6xl text-yellow-400 drop-shadow-lg select-none">♦</span>
+                                </div>
+                            </div>
+                            <!-- CARA REVELADA -->
+                            <div id="card-next-front" class="playing-card-face playing-card-front">
+                                <div class="flex flex-col items-start leading-none">
+                                    <span id="card-next-rank-top" class="text-4xl font-black card-suit-black">K</span>
+                                    <span id="card-next-suit-top" class="text-2xl card-suit-black">♠</span>
+                                </div>
+                                <div id="card-next-center" class="text-8xl text-center select-none card-suit-black leading-none">♠</div>
+                                <div class="flex flex-col items-end leading-none rotate-180">
+                                    <span id="card-next-rank-bot" class="text-4xl font-black card-suit-black">K</span>
+                                    <span id="card-next-suit-bot" class="text-2xl card-suit-black">♠</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Banner de resultado -->
+            <div id="card-result-banner" class="h-12 flex items-center justify-center">
+                <span class="text-xl md:text-2xl font-black text-gray-200 uppercase tracking-wider bg-black/55 px-7 py-2 rounded-full border border-gray-600/60 backdrop-blur-sm">
+                    ¿La siguiente carta será MAYOR o MENOR?
+                </span>
+            </div>
+
+            <!-- Botones Modo Concursante -->
+            <div id="card-controls-player" class="flex items-center justify-center gap-5 w-full max-w-2xl">
+                <button id="btn-card-lower" onclick="guessCard('lower')"
+                    class="flex-1 bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-black py-4 px-8 rounded-2xl text-2xl md:text-3xl uppercase tracking-wider shadow-[0_0_25px_rgba(225,29,72,0.45)] transition-all transform active:scale-95 border-2 border-rose-300/60 flex items-center justify-center gap-3">
+                    <span>▼</span> MENOR
+                </button>
+                <button id="btn-card-higher" onclick="guessCard('higher')"
+                    class="flex-1 bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-black py-4 px-8 rounded-2xl text-2xl md:text-3xl uppercase tracking-wider shadow-[0_0_25px_rgba(16,185,129,0.45)] transition-all transform active:scale-95 border-2 border-emerald-300/60 flex items-center justify-center gap-3">
+                    <span>▲</span> MAYOR
+                </button>
+            </div>
+
+            <!-- Botón Modo Toda la Sala -->
+            <div id="card-controls-crowd" class="hidden-view flex flex-col items-center gap-2 w-full max-w-2xl">
+                <div class="flex gap-6 text-sm font-bold text-gray-200 bg-black/50 px-5 py-1.5 rounded-full border border-gray-600/50">
+                    <span class="text-emerald-400">▲ MAYOR = Brazos arriba</span>
+                    <span class="text-gray-500">|</span>
+                    <span class="text-rose-400">▼ MENOR = Brazos cruzados</span>
+                </div>
+                <button id="btn-card-reveal" onclick="guessCard('reveal')"
+                    class="w-full max-w-md bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-black font-black py-4 px-8 rounded-2xl text-2xl uppercase tracking-wider shadow-[0_0_30px_rgba(250,204,21,0.45)] transition-all transform active:scale-95 border-2 border-yellow-200">
+                    🃏 SACAR SIGUIENTE CARTA
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Barra inferior: Escala de valores + Historial de cartas -->
+        <div class="w-full max-w-6xl flex flex-col md:flex-row items-center justify-between gap-3 bg-black/55 border border-gray-700/60 rounded-2xl px-5 py-2.5 backdrop-blur-md">
+            <div class="text-xs text-gray-300 font-bold tracking-wider whitespace-nowrap">
+                Orden: <span class="text-yellow-400">2 &lt; 3 &lt; 4 &lt; 5 &lt; 6 &lt; 7 &lt; 8 &lt; 9 &lt; 10 &lt; J &lt; Q &lt; K &lt; A (As más alta)</span> · <span class="text-emerald-400">Empate salva</span>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto max-w-full">
+                <span class="text-xs uppercase font-bold text-gray-400 shrink-0">Últimas:</span>
+                <div id="card-history" class="flex items-center gap-1.5"></div>
             </div>
         </div>
     </main>
@@ -810,6 +1226,87 @@
         </div>
     </div>
 
+    <!-- MODAL SELECTOR DE JUEGOS -->
+    <div id="games-modal" onclick="closeGamesModalIfOutside(event)"
+        class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-300">
+        <div id="games-modal-content"
+            class="bg-gray-900/95 backdrop-blur-xl border-4 border-yellow-500/80 rounded-3xl p-6 md:p-8 shadow-[0_0_70px_rgba(234,179,8,0.3)] max-w-4xl w-full mx-4 transform scale-90 transition-transform duration-300">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
+                <h2 class="text-2xl md:text-3xl font-black text-yellow-400 uppercase tracking-wider flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    </svg>
+                    Elige un Juego
+                </h2>
+                <button onclick="closeGamesModal()"
+                    class="text-gray-400 hover:text-white bg-gray-800 p-2 rounded-full hover:bg-red-600 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- BINGO -->
+                <button id="game-card-bingo" onclick="selectGameFromMenu('bingo')"
+                    class="text-left p-5 rounded-2xl border-2 border-gray-700 bg-gradient-to-br from-indigo-950/90 to-gray-900 hover:border-yellow-400 hover:scale-[1.02] transition-all flex items-center gap-4 shadow-lg group">
+                    <div class="w-16 h-16 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 transition-transform">🎱</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl font-black text-white uppercase tracking-wide">Bingo</span>
+                            <span id="badge-active-bingo" class="hidden text-[11px] font-black uppercase bg-yellow-400 text-black px-2 py-0.5 rounded-full">Activo</span>
+                        </div>
+                        <p class="text-xs text-gray-300 mt-1">Bombo de 90 bolas con Modo Clásico, Cantinela, pruebas ocultas y voces MP3.</p>
+                    </div>
+                </button>
+
+                <!-- RULETA -->
+                <button id="game-card-sorteo" onclick="selectGameFromMenu('sorteo')"
+                    class="text-left p-5 rounded-2xl border-2 border-gray-700 bg-gradient-to-br from-amber-950/90 to-gray-900 hover:border-yellow-400 hover:scale-[1.02] transition-all flex items-center gap-4 shadow-lg group">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 transition-transform">🎡</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl font-black text-white uppercase tracking-wide">Ruleta</span>
+                            <span id="badge-active-sorteo" class="hidden text-[11px] font-black uppercase bg-yellow-400 text-black px-2 py-0.5 rounded-full">Activo</span>
+                        </div>
+                        <p class="text-xs text-gray-300 mt-1">Sorteo con tus listas de participantes, tiempo ajustable y modo pantalla completa.</p>
+                    </div>
+                </button>
+
+                <!-- CARA O CRUZ -->
+                <button id="game-card-moneda" onclick="selectGameFromMenu('moneda')"
+                    class="text-left p-5 rounded-2xl border-2 border-gray-700 bg-gradient-to-br from-yellow-950/90 to-gray-900 hover:border-yellow-400 hover:scale-[1.02] transition-all flex items-center gap-4 shadow-lg group">
+                    <div class="w-16 h-16 rounded-2xl bg-yellow-500/20 border border-yellow-400/40 flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 transition-transform">🪙</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl font-black text-white uppercase tracking-wide">Cara o Cruz</span>
+                            <span id="badge-active-moneda" class="hidden text-[11px] font-black uppercase bg-yellow-400 text-black px-2 py-0.5 rounded-full">Activo</span>
+                        </div>
+                        <p class="text-xs text-gray-300 mt-1">Moneda 3D gigante ideal para eliminatoria masiva "De pie o Sentado" con toda la sala.</p>
+                    </div>
+                </button>
+
+                <!-- MAYOR O MENOR -->
+                <button id="game-card-cartas" onclick="selectGameFromMenu('cartas')"
+                    class="text-left p-5 rounded-2xl border-2 border-gray-700 bg-gradient-to-br from-rose-950/90 to-gray-900 hover:border-yellow-400 hover:scale-[1.02] transition-all flex items-center gap-4 shadow-lg group">
+                    <div class="w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 transition-transform">🃏</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl font-black text-white uppercase tracking-wide">Mayor o Menor</span>
+                            <span id="badge-active-cartas" class="hidden text-[11px] font-black uppercase bg-yellow-400 text-black px-2 py-0.5 rounded-full">Activo</span>
+                        </div>
+                        <p class="text-xs text-gray-300 mt-1">Baraja de casino 3D con modo Concursante (racha y récord) y modo Toda la Sala.</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
 
     <script>
         // ==========================================
@@ -861,6 +1358,15 @@
         // SOPORTE PARA BOTÓN FÍSICO USB (y Teclado)
         // ==========================================
         document.addEventListener('keydown', (event) => {
+            // Cerrar menú de juegos con Escape
+            if (event.code === 'Escape') {
+                const gamesModal = document.getElementById('games-modal');
+                if (gamesModal && !gamesModal.classList.contains('hidden-view')) {
+                    closeGamesModal();
+                    return;
+                }
+            }
+
             // Evitar repeticiones si se mantiene pulsado el botón USB
             if (event.repeat) return;
 
@@ -881,14 +1387,16 @@
                     (target.tagName === 'INPUT' && target.type !== 'range' && target.type !== 'number'));
             if (isTextTyping) return;
 
-            // IGNORAR SI EL MODAL DE AJUSTES, REANUDAR, DESCARGA OFFLINE O QR ESTÁ ABIERTO
+            // IGNORAR SI ALGÚN MODAL DE MENÚ / AJUSTES / REANUDAR / DESCARGA / QR ESTÁ ABIERTO
             const settingsModal = document.getElementById('settings-modal');
             const resumeModal = document.getElementById('resume-modal');
             const offlineModal = document.getElementById('offline-setup-modal');
+            const gamesModal = document.getElementById('games-modal');
             const qrModal = document.getElementById('qr-modal');
             if (!settingsModal.classList.contains('hidden-view')) return;
             if (!resumeModal.classList.contains('hidden-view')) return;
             if (offlineModal && !offlineModal.classList.contains('hidden-view')) return;
+            if (gamesModal && !gamesModal.classList.contains('hidden-view')) return;
             if (qrModal && qrModal.style.display === 'flex') return;
 
             // SIEMPRE prevenir comportamiento por defecto (tanto Space como Enter)
@@ -903,6 +1411,8 @@
 
             const viewBingo = document.getElementById('view-bingo');
             const viewSorteo = document.getElementById('view-sorteo');
+            const viewMoneda = document.getElementById('view-moneda');
+            const viewCartas = document.getElementById('view-cartas');
             const winnerModal = document.getElementById('winner-modal');
             const challengeModal = document.getElementById('challenge-modal');
 
@@ -932,57 +1442,132 @@
                     spinRoulette();
                 }
             }
+            else if (viewMoneda && !viewMoneda.classList.contains('hidden-view')) {
+                flipCoin();
+            }
+            else if (viewCartas && !viewCartas.classList.contains('hidden-view')) {
+                if (cardGameMode === 'crowd') {
+                    guessCard('reveal');
+                }
+            }
         }, true);
 
 
         // ==========================================
-        // SISTEMA DE NAVEGACIÓN
+        // SISTEMA DE NAVEGACIÓN Y MENÚ DE JUEGOS
         // ==========================================
         let currentViewName = 'bingo';
 
+        function openGamesModal() {
+            const modal = document.getElementById('games-modal');
+            const content = document.getElementById('games-modal-content');
+            updateGamesMenuBadges();
+            modal.classList.remove('hidden-view');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-90');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeGamesModal() {
+            const modal = document.getElementById('games-modal');
+            const content = document.getElementById('games-modal-content');
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-90');
+            setTimeout(() => {
+                modal.classList.add('hidden-view');
+            }, 280);
+        }
+
+        function closeGamesModalIfOutside(event) {
+            if (event.target === document.getElementById('games-modal')) {
+                closeGamesModal();
+            }
+        }
+
+        function selectGameFromMenu(viewName) {
+            closeGamesModal();
+            switchView(viewName);
+        }
+
+        function updateGamesMenuBadges() {
+            const games = ['bingo', 'sorteo', 'moneda', 'cartas'];
+            games.forEach(g => {
+                const card = document.getElementById(`game-card-${g}`);
+                const badge = document.getElementById(`badge-active-${g}`);
+                if (!card || !badge) return;
+                if (g === currentViewName) {
+                    card.classList.remove('border-gray-700');
+                    card.classList.add('border-yellow-400', 'ring-2', 'ring-yellow-400/40');
+                    badge.classList.remove('hidden');
+                } else {
+                    card.classList.remove('border-yellow-400', 'ring-2', 'ring-yellow-400/40');
+                    card.classList.add('border-gray-700');
+                    badge.classList.add('hidden');
+                }
+            });
+        }
+
         function switchView(viewName) {
-            const viewBingo = document.getElementById('view-bingo');
-            const viewSorteo = document.getElementById('view-sorteo');
-            const tabBingo = document.getElementById('tab-bingo');
-            const tabSorteo = document.getElementById('tab-sorteo');
+            const validViews = ['bingo', 'sorteo', 'moneda', 'cartas'];
+            currentViewName = validViews.includes(viewName) ? viewName : 'bingo';
+
+            const views = {
+                bingo: document.getElementById('view-bingo'),
+                sorteo: document.getElementById('view-sorteo'),
+                moneda: document.getElementById('view-moneda'),
+                cartas: document.getElementById('view-cartas')
+            };
+
+            const icons = {
+                bingo: document.getElementById('header-icon-bingo'),
+                sorteo: document.getElementById('header-icon-ruleta'),
+                moneda: document.getElementById('header-icon-moneda'),
+                cartas: document.getElementById('header-icon-cartas')
+            };
+
+            const titles = {
+                bingo: { header: 'BINGO', doc: 'Bingo' },
+                sorteo: { header: 'RULETA', doc: 'Ruleta' },
+                moneda: { header: 'CARA O CRUZ', doc: 'Cara o Cruz' },
+                cartas: { header: 'MAYOR O MENOR', doc: 'Mayor o Menor' }
+            };
+
+            Object.keys(views).forEach(k => {
+                if (views[k]) {
+                    views[k].classList.toggle('hidden-view', k !== currentViewName);
+                }
+                if (icons[k]) {
+                    icons[k].classList.toggle('hidden', k !== currentViewName);
+                }
+            });
+
             const body = document.getElementById('main-body');
-            const headerTitle = document.getElementById('header-game-title');
-            const iconBingo = document.getElementById('header-icon-bingo');
-            const iconRuleta = document.getElementById('header-icon-ruleta');
-
-            currentViewName = viewName === 'bingo' ? 'bingo' : 'sorteo';
-
+            body.classList.remove('bg-bingo', 'bg-sorteo', 'bg-casino-dark');
             if (currentViewName === 'bingo') {
-                viewBingo.classList.remove('hidden-view');
-                viewSorteo.classList.add('hidden-view');
-
-                body.classList.remove('bg-sorteo');
                 body.classList.add('bg-bingo');
-
-                headerTitle.innerText = 'BINGO';
-                iconBingo.classList.remove('hidden');
-                iconRuleta.classList.add('hidden');
-                document.title = 'Bingo';
-
-                tabBingo.className = "px-6 py-2 rounded-full font-bold transition-colors bg-blue-600/90 text-white hover:bg-blue-500 shadow-md";
-                tabSorteo.className = "px-6 py-2 rounded-full font-bold transition-colors bg-gray-800/80 text-gray-200 hover:bg-gray-700 shadow-md";
-            } else {
-                viewSorteo.classList.remove('hidden-view');
-                viewBingo.classList.add('hidden-view');
-
-                body.classList.remove('bg-bingo');
+            } else if (currentViewName === 'sorteo') {
                 body.classList.add('bg-sorteo');
+            } else {
+                body.classList.add('bg-casino-dark');
+            }
 
-                headerTitle.innerText = 'RULETA';
-                iconBingo.classList.add('hidden');
-                iconRuleta.classList.remove('hidden');
-                document.title = 'Ruleta';
+            document.getElementById('header-game-title').innerText = titles[currentViewName].header;
+            document.title = titles[currentViewName].doc;
 
-                tabSorteo.className = "px-6 py-2 rounded-full font-bold transition-colors bg-blue-600/90 text-white hover:bg-blue-500 shadow-md";
-                tabBingo.className = "px-6 py-2 rounded-full font-bold transition-colors bg-gray-800/80 text-gray-200 hover:bg-gray-700 shadow-md";
+            // Mostrar Ajustes Bingo y QR Cartones solo en la vista de Bingo para mantener la cabecera limpia
+            const btnAjustes = document.getElementById('btn-ajustes-bingo');
+            const btnQr = document.getElementById('btn-cartones-qr');
+            if (btnAjustes) btnAjustes.classList.toggle('hidden-view', currentViewName !== 'bingo');
+            if (btnQr) btnQr.classList.toggle('hidden-view', currentViewName !== 'bingo');
 
+            if (currentViewName === 'sorteo') {
                 drawRoulette();
             }
+
+            updateGamesMenuBadges();
 
             if (drawnNumbers.length > 0) {
                 saveGameState();
@@ -2529,7 +3114,7 @@
                     drawnNumbers: validDrawn,
                     isCantinelaMode: Boolean(parsed.isCantinelaMode),
                     secretChallengesMap: (parsed.secretChallengesMap && typeof parsed.secretChallengesMap === 'object') ? parsed.secretChallengesMap : null,
-                    activeView: parsed.activeView === 'sorteo' ? 'sorteo' : 'bingo',
+                    activeView: ['bingo', 'sorteo', 'moneda', 'cartas'].includes(parsed.activeView) ? parsed.activeView : 'bingo',
                     savedAt: parsed.savedAt || null
                 };
             } catch (e) {
@@ -2901,6 +3486,432 @@
         }
 
         // ==========================================
+        // EFECTOS DE SONIDO CASINO (WEB AUDIO 100% OFFLINE)
+        // ==========================================
+        let casinoAudioCtx = null;
+
+        function getCasinoAudioCtx() {
+            if (!casinoAudioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) casinoAudioCtx = new AudioCtx();
+            }
+            if (casinoAudioCtx && casinoAudioCtx.state === 'suspended') {
+                casinoAudioCtx.resume().catch(() => {});
+            }
+            return casinoAudioCtx;
+        }
+
+        function playTone(freq, startOffset, duration, type = 'sine', gainVal = 0.14) {
+            const ctx = getCasinoAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime + startOffset;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+        }
+
+        function playCasinoSound(effect) {
+            try {
+                if (effect === 'coinSpin') {
+                    // Sonido metálico inicial + giro rápido
+                    playTone(1320, 0, 0.16, 'triangle', 0.16);
+                    playTone(1760, 0.04, 0.14, 'sine', 0.1);
+                    for (let i = 0; i < 9; i++) {
+                        playTone(880 + (i % 2) * 260, 0.18 + i * 0.18, 0.06, 'triangle', 0.05);
+                    }
+                } else if (effect === 'coinLand') {
+                    playTone(523.25, 0, 0.25, 'triangle', 0.16);
+                    playTone(659.25, 0.08, 0.25, 'triangle', 0.16);
+                    playTone(783.99, 0.16, 0.32, 'triangle', 0.18);
+                    playTone(1046.5, 0.24, 0.45, 'sine', 0.16);
+                } else if (effect === 'cardFlip') {
+                    playTone(320, 0, 0.06, 'triangle', 0.09);
+                    playTone(540, 0.04, 0.07, 'sine', 0.08);
+                } else if (effect === 'win') {
+                    playTone(523.25, 0, 0.18, 'triangle', 0.15);
+                    playTone(659.25, 0.09, 0.18, 'triangle', 0.15);
+                    playTone(783.99, 0.18, 0.22, 'triangle', 0.17);
+                    playTone(1046.5, 0.27, 0.4, 'sine', 0.16);
+                } else if (effect === 'tie') {
+                    playTone(587.33, 0, 0.22, 'sine', 0.14);
+                    playTone(659.25, 0.14, 0.28, 'sine', 0.14);
+                } else if (effect === 'lose') {
+                    playTone(349.23, 0, 0.18, 'sawtooth', 0.09);
+                    playTone(311.13, 0.16, 0.18, 'sawtooth', 0.09);
+                    playTone(277.18, 0.32, 0.38, 'sawtooth', 0.1);
+                }
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // JUEGO 3: CARA O CRUZ (MONEDA 3D)
+        // ==========================================
+        let isCoinFlipping = false;
+        let coinRotationY = 0;
+        let coinRounds = 0;
+        let coinHeadsCount = 0;
+        let coinTailsCount = 0;
+        let coinHistory = [];
+
+        function flipCoin() {
+            if (isCoinFlipping) return;
+            isCoinFlipping = true;
+
+            const btn = document.getElementById('btn-flip-coin');
+            const coinEl = document.getElementById('coin-3d');
+            const jumpWrap = document.getElementById('coin-jump-wrap');
+            const shadowEl = document.getElementById('coin-shadow');
+            const banner = document.getElementById('coin-result-banner');
+            const headsCard = document.getElementById('coin-card-heads');
+            const tailsCard = document.getElementById('coin-card-tails');
+
+            btn.disabled = true;
+            btn.classList.add('opacity-60', 'cursor-not-allowed');
+
+            headsCard.classList.remove('border-yellow-400', 'ring-4', 'ring-yellow-400/50', 'scale-105', 'bg-yellow-500/20');
+            tailsCard.classList.remove('border-white', 'ring-4', 'ring-slate-200/50', 'scale-105', 'bg-slate-400/20');
+
+            banner.innerHTML = '<span class="text-2xl md:text-3xl font-black text-yellow-300 uppercase tracking-widest bg-black/55 px-8 py-2 rounded-full border border-yellow-500/40 animate-pulse">Girando en el aire...</span>';
+
+            // Resultado 50/50 criptográfico (0 = CARA, 1 = CRUZ)
+            const isTails = secureRandomInt(2) === 1;
+
+            // Calcular rotación 3D acumulativa (5-7 vueltas completas + paridad exacta)
+            const extraSpins = 5 + secureRandomInt(3); // 5, 6 o 7 vueltas
+            const baseTurns = Math.floor(coinRotationY / 360) * 360;
+            coinRotationY = baseTurns + (extraSpins * 360) + (isTails ? 180 : 0);
+
+            // Reiniciar animación de salto vertical
+            jumpWrap.classList.remove('tossing');
+            shadowEl.classList.remove('tossing');
+            void jumpWrap.offsetWidth;
+            jumpWrap.classList.add('tossing');
+            shadowEl.classList.add('tossing');
+
+            coinEl.style.transform = `rotateY(${coinRotationY}deg)`;
+            playCasinoSound('coinSpin');
+
+            setTimeout(() => {
+                coinRounds++;
+                if (isTails) {
+                    coinTailsCount++;
+                    coinHistory.unshift('CRUZ');
+                    tailsCard.classList.add('border-white', 'ring-4', 'ring-slate-200/50', 'scale-105', 'bg-slate-400/20');
+                    banner.innerHTML = '<span class="result-banner-pop text-4xl md:text-5xl font-black text-slate-100 uppercase tracking-widest bg-slate-800/90 px-10 py-2.5 rounded-full border-4 border-slate-200 shadow-[0_0_35px_rgba(226,232,240,0.5)]">✦ ¡CRUZ!</span>';
+                } else {
+                    coinHeadsCount++;
+                    coinHistory.unshift('CARA');
+                    headsCard.classList.add('border-yellow-400', 'ring-4', 'ring-yellow-400/50', 'scale-105', 'bg-yellow-500/20');
+                    banner.innerHTML = '<span class="result-banner-pop text-4xl md:text-5xl font-black text-black uppercase tracking-widest bg-yellow-400 px-10 py-2.5 rounded-full border-4 border-yellow-100 shadow-[0_0_40px_rgba(250,204,21,0.75)]">👑 ¡CARA!</span>';
+                }
+
+                if (coinHistory.length > 20) coinHistory.pop();
+
+                document.getElementById('coin-round').innerText = coinRounds;
+                document.getElementById('coin-heads-count').innerText = coinHeadsCount;
+                document.getElementById('coin-tails-count').innerText = coinTailsCount;
+                renderCoinHistory();
+                playCasinoSound('coinLand');
+
+                isCoinFlipping = false;
+                btn.disabled = false;
+                btn.classList.remove('opacity-60', 'cursor-not-allowed');
+            }, 2150);
+        }
+
+        function renderCoinHistory() {
+            const container = document.getElementById('coin-history');
+            if (!container) return;
+            if (coinHistory.length === 0) {
+                container.innerHTML = '<span class="text-xs text-gray-500 italic">Aún no hay tiradas...</span>';
+                return;
+            }
+            container.innerHTML = coinHistory.map((item, idx) => {
+                const isCara = item === 'CARA';
+                const ring = idx === 0 ? 'ring-2 ring-white scale-110' : 'opacity-85';
+                return isCara
+                    ? `<span class="px-3 py-1 rounded-full text-xs font-black bg-yellow-400 text-black shrink-0 ${ring}">👑 CARA</span>`
+                    : `<span class="px-3 py-1 rounded-full text-xs font-black bg-slate-300 text-slate-900 shrink-0 ${ring}">✦ CRUZ</span>`;
+            }).join('');
+        }
+
+        function resetCoinGame() {
+            if (isCoinFlipping) return;
+            coinRounds = 0;
+            coinHeadsCount = 0;
+            coinTailsCount = 0;
+            coinHistory = [];
+            document.getElementById('coin-round').innerText = '0';
+            document.getElementById('coin-heads-count').innerText = '0';
+            document.getElementById('coin-tails-count').innerText = '0';
+            document.getElementById('coin-card-heads').classList.remove('border-yellow-400', 'ring-4', 'ring-yellow-400/50', 'scale-105', 'bg-yellow-500/20');
+            document.getElementById('coin-card-tails').classList.remove('border-white', 'ring-4', 'ring-slate-200/50', 'scale-105', 'bg-slate-400/20');
+            document.getElementById('coin-result-banner').innerHTML = '<span class="text-2xl md:text-3xl font-black text-gray-300 uppercase tracking-widest bg-black/45 px-8 py-2 rounded-full border border-gray-600/50 backdrop-blur-sm">¡Todos en pie! Elige Cara o Cruz</span>';
+            renderCoinHistory();
+        }
+
+        // ==========================================
+        // JUEGO 4: MAYOR O MENOR (CARTAS 3D)
+        // ==========================================
+        const CARD_BEST_KEY = 'cardBestStreak_cena2026';
+        const CARD_SUITS = [
+            { symbol: '♠', red: false },
+            { symbol: '♥', red: true },
+            { symbol: '♦', red: true },
+            { symbol: '♣', red: false }
+        ];
+        const CARD_RANKS = [
+            { label: '2', value: 2 },
+            { label: '3', value: 3 },
+            { label: '4', value: 4 },
+            { label: '5', value: 5 },
+            { label: '6', value: 6 },
+            { label: '7', value: 7 },
+            { label: '8', value: 8 },
+            { label: '9', value: 9 },
+            { label: '10', value: 10 },
+            { label: 'J', value: 11 },
+            { label: 'Q', value: 12 },
+            { label: 'K', value: 13 },
+            { label: 'A', value: 14 }
+        ];
+
+        let cardDeck = [];
+        let currentCard = null;
+        let cardHistory = [];
+        let cardStreak = 0;
+        let cardBestStreak = parseInt(localStorage.getItem(CARD_BEST_KEY) || '0', 10) || 0;
+        let isCardAnimating = false;
+        let cardGameMode = 'player'; // 'player' (concursante) | 'crowd' (toda la sala)
+
+        function createShuffledDeck() {
+            const deck = [];
+            CARD_SUITS.forEach(suit => {
+                CARD_RANKS.forEach(rank => {
+                    deck.push({ label: rank.label, value: rank.value, suit: suit.symbol, red: suit.red });
+                });
+            });
+            return fisherYatesShuffle(deck);
+        }
+
+        function paintCardFace(prefix, card) {
+            const colorClass = card.red ? 'card-suit-red' : 'card-suit-black';
+            const rankTop = document.getElementById(`${prefix}-rank-top`);
+            const suitTop = document.getElementById(`${prefix}-suit-top`);
+            const center = document.getElementById(`${prefix}-center`);
+            const rankBot = document.getElementById(`${prefix}-rank-bot`);
+            const suitBot = document.getElementById(`${prefix}-suit-bot`);
+
+            [rankTop, suitTop, center, rankBot, suitBot].forEach(el => {
+                if (!el) return;
+                el.classList.remove('card-suit-red', 'card-suit-black');
+                el.classList.add(colorClass);
+            });
+
+            if (rankTop) rankTop.innerText = card.label;
+            if (suitTop) suitTop.innerText = card.suit;
+            if (center) center.innerText = card.suit;
+            if (rankBot) rankBot.innerText = card.label;
+            if (suitBot) suitBot.innerText = card.suit;
+        }
+
+        function initCardGame() {
+            cardDeck = createShuffledDeck();
+            currentCard = cardDeck.pop();
+            cardHistory = [currentCard];
+            cardStreak = 0;
+            isCardAnimating = false;
+
+            paintCardFace('card-cur', currentCard);
+            const next3d = document.getElementById('card-next-3d');
+            if (next3d) next3d.classList.remove('is-flipped');
+            const nextFront = document.getElementById('card-next-front');
+            if (nextFront) nextFront.style.borderColor = '#e2e8f0';
+
+            document.getElementById('card-vs-badge').innerText = 'VS';
+            document.getElementById('card-vs-badge').className = 'text-4xl md:text-5xl font-black text-yellow-400 drop-shadow-lg';
+            document.getElementById('card-streak').innerText = '0';
+            document.getElementById('card-best').innerText = cardBestStreak;
+            document.getElementById('card-deck-count').innerText = cardDeck.length;
+            document.getElementById('card-result-banner').innerHTML =
+                '<span class="text-xl md:text-2xl font-black text-gray-200 uppercase tracking-wider bg-black/55 px-7 py-2 rounded-full border border-gray-600/60 backdrop-blur-sm">¿La siguiente carta será MAYOR o MENOR?</span>';
+
+            renderCardHistory();
+            setCardControlsDisabled(false);
+        }
+
+        function resetCardGame() {
+            if (isCardAnimating) return;
+            initCardGame();
+            playCasinoSound('cardFlip');
+        }
+
+        function toggleCardGameMode() {
+            if (isCardAnimating) return;
+            cardGameMode = cardGameMode === 'player' ? 'crowd' : 'player';
+            const btn = document.getElementById('btn-card-mode');
+            const playerControls = document.getElementById('card-controls-player');
+            const crowdControls = document.getElementById('card-controls-crowd');
+            const streakWrap = document.getElementById('card-streak-wrap');
+            const bestWrap = document.getElementById('card-best-wrap');
+
+            if (cardGameMode === 'crowd') {
+                btn.innerText = 'Modo: Toda la Sala';
+                btn.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-amber-500 hover:bg-amber-400 text-black border border-yellow-200 transition-colors shadow-md';
+                playerControls.classList.add('hidden-view');
+                crowdControls.classList.remove('hidden-view');
+                streakWrap.classList.add('hidden-view');
+                bestWrap.classList.add('hidden-view');
+            } else {
+                btn.innerText = 'Modo: Concursante (Racha)';
+                btn.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-purple-600/90 hover:bg-purple-500 text-white border border-purple-400/50 transition-colors shadow-md';
+                crowdControls.classList.add('hidden-view');
+                playerControls.classList.remove('hidden-view');
+                streakWrap.classList.remove('hidden-view');
+                bestWrap.classList.remove('hidden-view');
+            }
+        }
+
+        function setCardControlsDisabled(disabled) {
+            ['btn-card-lower', 'btn-card-higher', 'btn-card-reveal'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.disabled = disabled;
+                el.classList.toggle('opacity-50', disabled);
+                el.classList.toggle('cursor-not-allowed', disabled);
+            });
+        }
+
+        function renderCardHistory() {
+            const container = document.getElementById('card-history');
+            if (!container) return;
+            const recent = cardHistory.slice(-10);
+            container.innerHTML = recent.map((c, idx) => {
+                const textCol = c.red ? 'text-red-600' : 'text-slate-900';
+                const ring = idx === recent.length - 1 ? 'ring-2 ring-yellow-400 scale-105' : 'opacity-85';
+                return `<span class="px-2.5 py-1 rounded-lg bg-white font-black text-xs shrink-0 shadow ${textCol} ${ring}">${c.label}${c.suit}</span>`;
+            }).join('');
+        }
+
+        function guessCard(choice) {
+            if (isCardAnimating) return;
+            isCardAnimating = true;
+            setCardControlsDisabled(true);
+
+            let reshuffled = false;
+            if (cardDeck.length === 0) {
+                cardDeck = createShuffledDeck();
+                reshuffled = true;
+            }
+
+            const nextCard = cardDeck.pop();
+            paintCardFace('card-next', nextCard);
+
+            const next3d = document.getElementById('card-next-3d');
+            const nextFront = document.getElementById('card-next-front');
+            const vsBadge = document.getElementById('card-vs-badge');
+            const banner = document.getElementById('card-result-banner');
+
+            nextFront.style.borderColor = '#e2e8f0';
+            playCasinoSound('cardFlip');
+            next3d.classList.add('is-flipped');
+
+            const isHigher = nextCard.value > currentCard.value;
+            const isLower = nextCard.value < currentCard.value;
+            const isTie = nextCard.value === currentCard.value;
+
+            setTimeout(() => {
+                if (cardGameMode === 'crowd' || choice === 'reveal') {
+                    if (isTie) {
+                        vsBadge.innerText = '═';
+                        vsBadge.className = 'result-banner-pop text-5xl font-black text-yellow-400';
+                        nextFront.style.borderColor = '#facc15';
+                        banner.innerHTML = '<span class="result-banner-pop text-3xl font-black text-black bg-yellow-400 px-8 py-2 rounded-full shadow-lg">═ ¡EMPATE! TODOS SE SALVAN</span>';
+                        playCasinoSound('tie');
+                    } else if (isHigher) {
+                        vsBadge.innerText = '▲';
+                        vsBadge.className = 'result-banner-pop text-5xl font-black text-emerald-400';
+                        nextFront.style.borderColor = '#22c55e';
+                        banner.innerHTML = '<span class="result-banner-pop text-3xl font-black text-white bg-emerald-600 px-8 py-2 rounded-full border-2 border-emerald-300 shadow-lg">▲ ¡MAYOR! (Brazos arriba siguen)</span>';
+                        playCasinoSound('win');
+                    } else {
+                        vsBadge.innerText = '▼';
+                        vsBadge.className = 'result-banner-pop text-5xl font-black text-rose-400';
+                        nextFront.style.borderColor = '#f43f5e';
+                        banner.innerHTML = '<span class="result-banner-pop text-3xl font-black text-white bg-rose-600 px-8 py-2 rounded-full border-2 border-rose-300 shadow-lg">▼ ¡MENOR! (Brazos cruzados siguen)</span>';
+                        playCasinoSound('win');
+                    }
+                } else {
+                    const guessedRight = (choice === 'higher' && isHigher) || (choice === 'lower' && isLower);
+                    if (isTie) {
+                        vsBadge.innerText = '═';
+                        vsBadge.className = 'result-banner-pop text-5xl font-black text-yellow-400';
+                        nextFront.style.borderColor = '#facc15';
+                        banner.innerHTML = '<span class="result-banner-pop text-3xl font-black text-black bg-yellow-400 px-8 py-2 rounded-full shadow-lg">═ ¡EMPATE! ¡TE SALVAS!</span>';
+                        playCasinoSound('tie');
+                    } else if (guessedRight) {
+                        cardStreak++;
+                        if (cardStreak > cardBestStreak) {
+                            cardBestStreak = cardStreak;
+                            try { localStorage.setItem(CARD_BEST_KEY, String(cardBestStreak)); } catch (e) {}
+                        }
+                        vsBadge.innerText = '✓';
+                        vsBadge.className = 'result-banner-pop text-5xl font-black text-emerald-400';
+                        nextFront.style.borderColor = '#22c55e';
+                        banner.innerHTML = `<span class="result-banner-pop text-3xl font-black text-white bg-emerald-600 px-8 py-2 rounded-full border-2 border-emerald-300 shadow-[0_0_30px_rgba(34,197,94,0.6)]">🔥 ¡ACIERTO! RACHA DE ${cardStreak}</span>`;
+                        playCasinoSound('win');
+                    } else {
+                        cardStreak = 0;
+                        vsBadge.innerText = '✕';
+                        vsBadge.className = 'result-banner-pop text-5xl font-black text-rose-500';
+                        nextFront.style.borderColor = '#ef4444';
+                        banner.innerHTML = '<span class="result-banner-pop text-3xl font-black text-white bg-red-600 px-8 py-2 rounded-full border-2 border-red-300 shadow-[0_0_30px_rgba(239,68,68,0.6)]">💥 ¡FALLO! RACHA REINICIADA</span>';
+                        playCasinoSound('lose');
+                    }
+                }
+
+                document.getElementById('card-streak').innerText = cardStreak;
+                document.getElementById('card-best').innerText = cardBestStreak;
+                document.getElementById('card-deck-count').innerText = cardDeck.length;
+                if (reshuffled) {
+                    banner.innerHTML += '<span class="ml-3 text-xs font-bold bg-black/70 text-yellow-300 px-3 py-1 rounded-full border border-yellow-500/40">Baraja renovada</span>';
+                }
+            }, 520);
+
+            // Pasar la carta revelada a Carta Actual y preparar el reverso para la siguiente ronda
+            setTimeout(() => {
+                currentCard = nextCard;
+                cardHistory.push(currentCard);
+                paintCardFace('card-cur', currentCard);
+
+                const curBox = document.getElementById('card-current-box');
+                curBox.style.transform = 'scale(1.06)';
+                setTimeout(() => { curBox.style.transform = ''; }, 220);
+
+                // Resetear carta derecha boca abajo sin transición visible
+                next3d.style.transition = 'none';
+                next3d.classList.remove('is-flipped');
+                void next3d.offsetWidth;
+                next3d.style.transition = '';
+
+                vsBadge.innerText = 'VS';
+                vsBadge.className = 'text-4xl md:text-5xl font-black text-yellow-400 drop-shadow-lg';
+
+                renderCardHistory();
+                isCardAnimating = false;
+                setCardControlsDisabled(false);
+            }, 1750);
+        }
+
+        // ==========================================
         // INICIALIZACIÓN
         // ==========================================
         window.onload = () => {
@@ -2908,6 +3919,7 @@
             initBingoInterval();
             initLists();
             initRouletteDuration();
+            initCardGame();
             switchView('bingo');
             checkOfflineSetupOnBoot();
         };
