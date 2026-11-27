@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cenaverano-offline-v1';
+const CACHE_NAME = 'cenaverano-offline-v2';
 
 self.addEventListener('install', (event) => {
     self.skipWaiting();
