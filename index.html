@@ -3,14 +3,27 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bingo</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bingo y Juegos">
+    <link rel="icon" type="image/png" href="assets/icon-192.png">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
     <!-- Tailwind CSS local para funcionar 100% sin internet -->
     <script src="assets/tailwindcss.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+        html,
+        body {
+            height: 100vh;
+            height: 100dvh;
+            width: 100%;
+        }
 
         body {
             font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -20,6 +33,26 @@
             margin: 0;
             padding: 0;
             user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .app-header {
+            padding-top: max(0.5rem, env(safe-area-inset-top));
+            padding-left: max(0.75rem, env(safe-area-inset-left));
+            padding-right: max(0.75rem, env(safe-area-inset-right));
+        }
+
+        .safe-bottom {
+            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+        }
+
+        @media (max-width: 1023px) {
+            .bg-bingo,
+            .bg-sorteo,
+            .bg-casino-dark {
+                background-attachment: scroll !important;
+            }
         }
 
         /* CLASES DE FONDOS DINÁMICOS */
@@ -51,6 +84,7 @@
         .bingo-grid {
             display: grid;
             grid-template-columns: repeat(10, 1fr);
+            grid-auto-rows: 1fr;
             gap: 0.5rem;
             height: 100%;
         }
@@ -67,6 +101,42 @@
             font-weight: bold;
             transition: all 0.3s ease;
             backdrop-filter: blur(2px);
+            min-width: 0;
+            min-height: 0;
+        }
+
+        @media (max-width: 1023px) {
+            .bingo-grid {
+                gap: 0.25rem;
+            }
+
+            .bingo-number {
+                font-size: clamp(0.72rem, 3vw, 1.35rem);
+                border-width: 1.5px;
+                border-radius: 0.375rem;
+            }
+        }
+
+        @media (max-height: 520px) and (max-width: 1023px) {
+            #view-bingo {
+                flex-direction: row !important;
+            }
+
+            #bingo-left-panel {
+                width: 36% !important;
+                height: 100% !important;
+                border-right: 1px solid rgba(55, 65, 81, 0.3);
+                border-bottom: 0 !important;
+            }
+
+            #bingo-right-panel {
+                width: 64% !important;
+                height: 100% !important;
+            }
+
+            .bingo-number {
+                font-size: clamp(0.65rem, 2.3vh, 1rem);
+            }
         }
 
         .bingo-number.drawn {
@@ -106,10 +176,24 @@
         /* Estilos de la Ruleta */
         #roulette-container {
             position: relative;
-            /* Reducido un poco para dar espacio a la tarjeta debajo */
-            width: 70vh;
-            height: 70vh;
+            /* Reducido un poco para dar espacio a la tarjeta debajo y adaptable a cualquier pantalla */
+            width: min(70vh, 70dvh, 88vw);
+            height: min(70vh, 70dvh, 88vw);
             margin: 0 auto;
+        }
+
+        @media (max-width: 1023px) {
+            #roulette-container {
+                width: min(58dvh, 86vw);
+                height: min(58dvh, 86vw);
+            }
+        }
+
+        @media (max-height: 520px) and (max-width: 1023px) {
+            #roulette-container {
+                width: min(62dvh, 52vw);
+                height: min(62dvh, 52vw);
+            }
         }
 
         canvas {
@@ -123,14 +207,14 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 100px;
-            height: 100px;
+            width: clamp(64px, 14vmin, 100px);
+            height: clamp(64px, 14vmin, 100px);
             background: radial-gradient(circle, #ef4444 0%, #b91c1c 100%);
             border: 4px solid white;
             border-radius: 50%;
             color: white;
             font-weight: 900;
-            font-size: 1.5rem;
+            font-size: clamp(0.95rem, 2.4vmin, 1.5rem);
             cursor: pointer;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), inset 0 5px 10px rgba(255, 255, 255, 0.3);
             display: flex;
@@ -152,18 +236,40 @@
 
         .pointer {
             position: absolute;
-            top: -20px;
+            top: -16px;
             left: 50%;
             transform: translateX(-50%);
             width: 0;
             height: 0;
-            border-left: 20px solid transparent;
-            border-right: 20px solid transparent;
-            border-top: 45px solid #facc15;
+            border-left: clamp(12px, 3vmin, 20px) solid transparent;
+            border-right: clamp(12px, 3vmin, 20px) solid transparent;
+            border-top: clamp(28px, 6.2vmin, 45px) solid #facc15;
             z-index: 20;
             filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
             transform-origin: top center;
             transition: transform 0.05s ease-out;
+        }
+
+        /* Drawer móvil para listas de la Ruleta (< 1024px) */
+        @media (max-width: 1023px) {
+            #sorteo-sidebar {
+                position: fixed !important;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: min(86vw, 340px) !important;
+                z-index: 45;
+                background-color: rgba(15, 23, 42, 0.96) !important;
+                transform: translateX(-105%);
+                transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1) !important;
+                padding-top: max(1rem, env(safe-area-inset-top)) !important;
+                padding-bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+                white-space: normal !important;
+            }
+
+            #sorteo-sidebar.drawer-open {
+                transform: translateX(0);
+            }
         }
 
         /* Estilos de transición suave de Cine */
@@ -234,12 +340,8 @@
            ========================================== */
         .coin-scene {
             perspective: 1200px;
-            width: 34vh;
-            height: 34vh;
-            min-width: 210px;
-            min-height: 210px;
-            max-width: 310px;
-            max-height: 310px;
+            width: clamp(148px, min(32dvh, 52vw), 310px);
+            height: clamp(148px, min(32dvh, 52vw), 310px);
         }
 
         .coin-jump-wrap {
@@ -304,10 +406,10 @@
         }
 
         .coin-shadow {
-            width: 24vh;
-            height: 24px;
+            width: clamp(110px, min(22dvh, 42vw), 220px);
+            height: 20px;
             background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, transparent 70%);
-            margin-top: 14px;
+            margin-top: 10px;
             transition: transform 0.3s ease, opacity 0.3s ease;
         }
 
@@ -327,12 +429,8 @@
            ========================================== */
         .card-scene {
             perspective: 1200px;
-            width: 24vh;
-            height: 34.5vh;
-            min-width: 170px;
-            min-height: 245px;
-            max-width: 240px;
-            max-height: 345px;
+            width: clamp(116px, min(24dvh, 38vw), 240px);
+            height: clamp(166px, min(34.5dvh, 54.5vw), 345px);
         }
 
         .playing-card-3d {
@@ -370,12 +468,12 @@
 
         .playing-card-front {
             background: linear-gradient(155deg, #ffffff 0%, #f8fafc 60%, #e2e8f0 100%);
-            border: 5px solid #e2e8f0;
+            border: 4px solid #e2e8f0;
             transform: rotateY(180deg);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 14px 16px;
+            padding: clamp(8px, 1.8vw, 14px) clamp(10px, 2vw, 16px);
         }
 
         .playing-card-static {
@@ -383,12 +481,12 @@
             height: 100%;
             border-radius: 1.25rem;
             background: linear-gradient(155deg, #ffffff 0%, #f8fafc 60%, #e2e8f0 100%);
-            border: 5px solid #facc15;
+            border: 4px solid #facc15;
             box-shadow: 0 22px 45px rgba(0, 0, 0, 0.7), 0 0 28px rgba(250, 204, 21, 0.35);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 14px 16px;
+            padding: clamp(8px, 1.8vw, 14px) clamp(10px, 2vw, 16px);
             transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
@@ -406,21 +504,21 @@
     </style>
 </head>
 
-<body id="main-body" class="flex flex-col h-screen bg-bingo">
+<body id="main-body" class="flex flex-col h-[100dvh] bg-bingo">
 
     <!-- Header / Navbar -->
     <header id="main-header"
-        class="bg-gray-900/30 backdrop-blur-md border-b border-gray-800/30 p-4 flex justify-between items-center shadow-lg h-[10vh] relative z-20 overflow-hidden">
+        class="app-header bg-gray-900/30 backdrop-blur-md border-b border-gray-800/30 py-2 px-3 sm:p-3 lg:p-4 flex justify-between items-center shadow-lg min-h-[56px] lg:h-[10vh] relative z-20 overflow-hidden shrink-0 gap-2">
         <div
-            class="text-2xl font-black tracking-wider flex items-center gap-3 text-yellow-400 bg-black/40 px-4 py-2 rounded-xl backdrop-blur-sm">
+            class="text-base sm:text-xl lg:text-2xl font-black tracking-wider flex items-center gap-2 lg:gap-3 text-yellow-400 bg-black/40 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-xl backdrop-blur-sm min-w-0 shrink">
             <!-- Icono Bingo -->
-            <svg id="header-icon-bingo" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none"
+            <svg id="header-icon-bingo" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 lg:h-8 lg:w-8 shrink-0" fill="none"
                 viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="3" width="18" height="18" rx="3" stroke-linecap="round" stroke-linejoin="round" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 9h18M3 15h18M9 3v18M15 3v18" />
             </svg>
             <!-- Icono Ruleta -->
-            <svg id="header-icon-ruleta" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none"
+            <svg id="header-icon-ruleta" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 lg:h-8 lg:w-8 shrink-0 hidden" fill="none"
                 viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="9" />
                 <circle cx="12" cy="12" r="2.5" fill="currentColor" />
@@ -428,34 +526,34 @@
                     d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21M5.64 5.64l4.6 4.6M13.76 13.76l4.6 4.6M18.36 5.64l-4.6 4.6M10.24 13.76l-4.6 4.6" />
             </svg>
             <!-- Icono Moneda -->
-            <svg id="header-icon-moneda" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none"
+            <svg id="header-icon-moneda" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 lg:h-8 lg:w-8 shrink-0 hidden" fill="none"
                 viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="9" />
                 <circle cx="12" cy="12" r="5.5" stroke-dasharray="3 2" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5v7M9.5 11h5" />
             </svg>
             <!-- Icono Cartas -->
-            <svg id="header-icon-cartas" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="none"
+            <svg id="header-icon-cartas" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 lg:h-8 lg:w-8 shrink-0 hidden" fill="none"
                 viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <rect x="6" y="3" width="12" height="18" rx="2.5" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.5l2.5 3.5-2.5 3.5-2.5-3.5L12 8.5z" fill="currentColor" />
             </svg>
-            <span id="header-game-title">BINGO</span>
+            <span id="header-game-title" class="truncate">BINGO</span>
         </div>
-        <div class="flex gap-3 items-center">
-            <button id="btn-ajustes-bingo" onclick="openSettingsModal()"
-                class="px-4 py-2 rounded-full font-bold transition-colors bg-gray-800 border border-gray-600 text-gray-300 hover:bg-gray-700 hover:text-white flex items-center gap-2 shadow-md">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+        <div class="flex gap-1.5 sm:gap-2.5 lg:gap-3 items-center shrink-0">
+            <button id="btn-ajustes-bingo" onclick="openSettingsModal()" title="Ajustes Bingo" aria-label="Ajustes Bingo"
+                class="p-2 sm:px-3.5 sm:py-2 lg:px-4 lg:py-2 rounded-full font-bold text-sm lg:text-base transition-colors bg-gray-800 border border-gray-600 text-gray-300 hover:bg-gray-700 hover:text-white flex items-center gap-2 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
                     <path fill-rule="evenodd"
                         d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
                         clip-rule="evenodd" />
                 </svg>
-                Ajustes Bingo
+                <span class="hidden md:inline">Ajustes Bingo</span>
             </button>
             <!-- BOTÓN QR CARTONES DIGITALES -->
-            <button onclick="openQrModal()" id="btn-cartones-qr"
-                class="px-4 py-2 rounded-full font-bold transition-all bg-emerald-700/80 border border-emerald-500/60 text-emerald-200 hover:bg-emerald-600 hover:text-white flex items-center gap-2 shadow-md qr-btn-pulse">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+            <button onclick="openQrModal()" id="btn-cartones-qr" title="Cartones Digitales" aria-label="Cartones Digitales"
+                class="p-2 sm:px-3.5 sm:py-2 lg:px-4 lg:py-2 rounded-full font-bold text-sm lg:text-base transition-all bg-emerald-700/80 border border-emerald-500/60 text-emerald-200 hover:bg-emerald-600 hover:text-white flex items-center gap-1.5 sm:gap-2 shadow-md qr-btn-pulse">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor" stroke-width="2">
                     <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor" opacity="0.9" />
                     <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor" opacity="0.9" />
@@ -463,12 +561,12 @@
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M14 14h2v2h-2zm4 0h3v3h-3zm-4 4h3v3h-3zm4 2h-1v1h1zm2-2h-1v1h1z" />
                 </svg>
-                📱 Cartones
+                <span class="hidden sm:inline">📱 Cartones</span>
             </button>
             <!-- BOTÓN MENÚ DE JUEGOS -->
             <button onclick="openGamesModal()" id="btn-open-games"
-                class="px-6 py-2 rounded-full font-black tracking-wide transition-all bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-black shadow-[0_0_20px_rgba(250,204,21,0.35)] flex items-center gap-2 transform active:scale-95">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                class="px-3.5 py-2 sm:px-5 lg:px-6 lg:py-2 rounded-full font-black text-sm lg:text-base tracking-wide transition-all bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-black shadow-[0_0_20px_rgba(250,204,21,0.35)] flex items-center gap-1.5 sm:gap-2 transform active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                     <rect x="3" y="3" width="7" height="7" rx="1.5" />
                     <rect x="14" y="3" width="7" height="7" rx="1.5" />
                     <rect x="3" y="14" width="7" height="7" rx="1.5" />
@@ -480,89 +578,100 @@
     </header>
 
     <!-- CONTENEDOR BINGO -->
-    <main id="view-bingo" class="flex flex-1 h-[90vh] relative">
+    <main id="view-bingo" class="flex flex-col lg:flex-row flex-1 min-h-0 relative overflow-hidden">
 
         <!-- Letras de fondo MD -->
         <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
             <span class="text-[35vw] font-black text-white/10 select-none tracking-tighter mix-blend-overlay">MD</span>
         </div>
 
-        <div
-            class="w-1/3 bg-gray-800/20 backdrop-blur-md p-6 flex flex-col items-center justify-between border-r border-gray-700/30 h-full overflow-y-auto relative z-10">
+        <div id="bingo-left-panel"
+            class="w-full lg:w-1/3 bg-gray-800/20 backdrop-blur-md p-2.5 sm:p-4 lg:p-6 flex flex-col items-center justify-between border-b lg:border-b-0 lg:border-r border-gray-700/30 shrink-0 lg:h-full lg:overflow-y-auto relative z-10 gap-2 sm:gap-3 lg:gap-0">
 
-            <div class="text-center w-full mb-4">
+            <div class="text-center w-full lg:mb-4 flex flex-row lg:flex-col items-center gap-3 lg:gap-0">
                 <h2
-                    class="text-3xl font-bold text-gray-200 mb-4 uppercase tracking-widest bg-black/40 inline-block px-6 py-1 rounded-full backdrop-blur-sm">
+                    class="hidden lg:inline-block text-3xl font-bold text-gray-200 mb-4 uppercase tracking-widest bg-black/40 px-6 py-1 rounded-full backdrop-blur-sm">
                     Número Actual</h2>
                 <div
-                    class="bg-black/80 border-4 border-yellow-500 rounded-3xl w-full aspect-[4/3] max-h-60 flex items-center justify-center shadow-2xl relative mx-auto overflow-hidden">
+                    class="bg-black/80 border-2 sm:border-4 border-yellow-500 rounded-2xl lg:rounded-3xl w-24 h-20 sm:w-32 sm:h-24 lg:w-full lg:h-auto lg:aspect-[4/3] lg:max-h-60 flex items-center justify-center shadow-2xl relative lg:mx-auto overflow-hidden shrink-0">
                     <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent"></div>
-                    <span id="current-number-display" class="text-9xl font-black text-white"
-                        style="font-size: 8rem;">--</span>
+                    <span id="current-number-display" class="font-black text-white leading-none text-5xl sm:text-6xl lg:text-[8rem]">--</span>
                 </div>
                 <div
-                    class="mt-4 flex justify-between items-center text-gray-100 text-2xl xl:text-3xl px-5 py-3.5 font-extrabold bg-black/60 rounded-2xl backdrop-blur-sm border-2 border-gray-600/60 shadow-lg gap-2">
+                    class="flex-1 lg:w-full lg:mt-4 flex flex-col sm:flex-row lg:flex-row justify-between items-start sm:items-center text-gray-100 text-sm sm:text-lg lg:text-2xl xl:text-3xl px-3 py-2 sm:px-4 sm:py-2.5 lg:px-5 lg:py-3.5 font-extrabold bg-black/60 rounded-xl lg:rounded-2xl backdrop-blur-sm border-2 border-gray-600/60 shadow-lg gap-0.5 sm:gap-2 min-w-0">
                     <span class="whitespace-nowrap">Extraídos: <span id="drawn-count" class="text-white font-black">0</span>/90</span>
-                    <span id="status-text" class="text-yellow-400 font-black tracking-wide truncate">Esperando...</span>
+                    <span id="status-text" class="text-yellow-400 font-black tracking-wide truncate max-w-full">Esperando...</span>
                 </div>
             </div>
 
-            <div class="w-full flex flex-col gap-4 flex-1 justify-end">
+            <div class="w-full grid grid-cols-2 lg:flex lg:flex-col gap-2 sm:gap-3 lg:gap-4 lg:flex-1 lg:justify-end">
 
                 <!-- SELECTOR DE MODO -->
                 <button id="modeToggleBtn" onclick="toggleBingoMode()"
-                    class="w-full bg-purple-600/90 hover:bg-purple-500 text-white font-bold py-3 px-4 rounded-xl text-xl shadow-md transition-all flex justify-center items-center gap-2 backdrop-blur-sm border border-purple-500/50 mb-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    class="col-span-1 lg:w-full bg-purple-600/90 hover:bg-purple-500 text-white font-bold py-2.5 px-2.5 sm:py-3 sm:px-4 rounded-xl text-xs sm:text-base lg:text-xl shadow-md transition-all flex justify-center items-center gap-1.5 sm:gap-2 backdrop-blur-sm border border-purple-500/50 lg:mb-1 order-2 lg:order-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 lg:h-6 lg:w-6 shrink-0" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
                     </svg>
-                    <span id="modeToggleText">Modo: Clásico</span>
+                    <span id="modeToggleText" class="truncate">Modo: Clásico</span>
                 </button>
 
                 <button id="toggleBingoBtn" onclick="toggleBingoAuto()"
-                    class="w-full bg-green-600/90 hover:bg-green-500 text-white font-bold py-5 px-4 rounded-2xl text-2xl shadow-lg transition-transform transform active:scale-95 flex justify-center items-center gap-3 backdrop-blur-sm">
-                    <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="currentColor"
+                    class="col-span-2 lg:w-full bg-green-600/90 hover:bg-green-500 text-white font-bold py-3 sm:py-3.5 lg:py-5 px-4 rounded-xl lg:rounded-2xl text-base sm:text-xl lg:text-2xl shadow-lg transition-transform transform active:scale-95 flex justify-center items-center gap-2 sm:gap-3 backdrop-blur-sm order-1 lg:order-2">
+                    <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 lg:h-8 lg:w-8 shrink-0" fill="currentColor"
                         viewBox="0 0 24 24">
                         <path d="M8 5v14l11-7z" />
                     </svg>
-                    <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 hidden" fill="currentColor"
+                    <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 lg:h-8 lg:w-8 shrink-0 hidden" fill="currentColor"
                         viewBox="0 0 24 24">
                         <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
                     </svg>
                     <span id="toggleBingoText">INICIAR BINGO</span>
                 </button>
 
-                <div class="w-full flex justify-center mt-2">
+                <div class="col-span-1 lg:w-full flex justify-center lg:mt-2 order-3">
                     <button id="resetBingoBtn" onclick="requestBingoReset()"
-                        class="w-3/4 bg-red-600/90 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-xl text-lg shadow-lg transition-colors flex items-center justify-center gap-2 backdrop-blur-sm border border-red-500/50">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                        class="w-full lg:w-3/4 bg-red-600/90 hover:bg-red-700 text-white font-bold py-2.5 sm:py-3 lg:py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-base lg:text-lg shadow-lg transition-colors flex items-center justify-center gap-1.5 sm:gap-2 backdrop-blur-sm border border-red-500/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 shrink-0" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                         </svg>
-                        <span id="resetBingoText">Reiniciar</span>
+                        <span id="resetBingoText" class="truncate">Reiniciar</span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <div class="w-2/3 bg-gray-900/50 backdrop-blur-sm p-6 h-full border-l border-gray-700/30 relative z-10">
+        <div id="bingo-right-panel" class="w-full lg:w-2/3 flex-1 min-h-0 bg-gray-900/50 backdrop-blur-sm p-2 sm:p-4 lg:p-6 lg:h-full lg:border-l border-gray-700/30 relative z-10 safe-bottom">
             <div id="bingo-board" class="bingo-grid">
             </div>
         </div>
     </main>
 
     <!-- CONTENEDOR SORTEO (RULETA) -->
-    <main id="view-sorteo" class="flex flex-1 h-[90vh] hidden-view bg-transparent relative z-10">
+    <main id="view-sorteo" class="flex flex-1 min-h-0 hidden-view bg-transparent relative z-10 overflow-hidden">
+
+        <!-- Backdrop del drawer de listas en móvil/tablet -->
+        <div id="sorteo-drawer-backdrop" onclick="closeSorteoDrawer()"
+            class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden-view lg:hidden"></div>
 
         <div id="sorteo-sidebar"
-            class="w-1/4 bg-gray-800/30 backdrop-blur-md border-r border-gray-700/40 p-6 flex flex-col relative h-full overflow-hidden whitespace-nowrap">
+            class="w-1/4 bg-gray-800/30 backdrop-blur-md border-r border-gray-700/40 p-4 lg:p-6 flex flex-col relative h-full overflow-hidden whitespace-nowrap">
 
             <div id="view-list-manager" class="flex-1 flex flex-col h-full min-h-0">
-                <h2
-                    class="text-2xl font-bold mb-4 text-yellow-400 bg-black/40 inline-block px-4 py-1 rounded-lg backdrop-blur-sm w-fit">
-                    Mis Listas</h2>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <h2
+                        class="text-xl lg:text-2xl font-bold text-yellow-400 bg-black/40 inline-block px-4 py-1 rounded-lg backdrop-blur-sm w-fit">
+                        Mis Listas</h2>
+                    <button type="button" onclick="closeSorteoDrawer()" aria-label="Cerrar panel de listas"
+                        class="lg:hidden p-2 rounded-full bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
 
                 <div id="lists-container" class="flex-1 overflow-y-auto space-y-2 mb-4 pr-2">
                 </div>
@@ -601,8 +710,8 @@
                 </div>
 
                 <button onclick="showEditList()"
-                    class="w-full bg-green-600/90 hover:bg-green-500 text-white font-bold py-4 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-lg backdrop-blur-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    class="w-full bg-green-600/90 hover:bg-green-500 text-white font-bold py-3.5 lg:py-4 px-4 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-lg backdrop-blur-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
@@ -613,7 +722,7 @@
             <div id="view-list-editor"
                 class="flex-1 flex flex-col h-full hidden-view bg-gray-900/60 p-4 rounded-2xl border border-gray-700/50 backdrop-blur-md">
                 <div class="flex justify-between items-center mb-4">
-                    <h2 id="editor-title" class="text-2xl font-bold text-yellow-400">Nueva Lista</h2>
+                    <h2 id="editor-title" class="text-xl lg:text-2xl font-bold text-yellow-400">Nueva Lista</h2>
                     <button onclick="deleteCurrentList()" id="btn-delete-list"
                         class="text-red-400 hover:text-red-300 hidden p-2 bg-red-900/30 rounded-lg">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
@@ -630,7 +739,7 @@
 
                 <p class="text-xs text-gray-300 mb-2 font-medium">Escribe un nombre por línea o separados por comas.</p>
                 <textarea id="names-input"
-                    class="w-full flex-1 bg-black/60 text-white p-4 rounded-xl border border-gray-600/50 focus:border-yellow-500 focus:outline-none resize-none text-lg mb-4 backdrop-blur-sm"
+                    class="w-full flex-1 bg-black/60 text-white p-4 rounded-xl border border-gray-600/50 focus:border-yellow-500 focus:outline-none resize-none text-base lg:text-lg mb-4 backdrop-blur-sm"
                     placeholder="Juan Pérez&#10;María López&#10;Carlos García..."></textarea>
 
                 <p id="list-error-msg" class="text-red-400 text-sm mb-2 hidden-view bg-red-900/40 p-2 rounded-lg">Debes
@@ -648,11 +757,20 @@
         </div>
 
         <div id="sorteo-main-area"
-            class="w-3/4 flex flex-col items-center justify-center relative p-8 bg-transparent transition-all duration-500">
+            class="w-full lg:w-3/4 flex flex-col items-center justify-center relative p-4 sm:p-6 lg:p-8 bg-transparent transition-all duration-500 safe-bottom">
+
+            <!-- BOTÓN ABRIR LISTAS EN MÓVIL/TABLET -->
+            <button id="btn-open-sorteo-drawer" type="button" onclick="openSorteoDrawer()"
+                class="lg:hidden absolute top-3 left-3 z-20 px-4 py-2 rounded-full font-black text-xs sm:text-sm uppercase tracking-wider bg-gray-900/85 hover:bg-gray-800 text-yellow-400 border-2 border-yellow-500/60 shadow-lg backdrop-blur-md flex items-center gap-1.5 active:scale-95 transition-transform">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+                </svg>
+                Listas y Tiempo
+            </button>
 
             <!-- BOTÓN VOLVER (MODO CINE RULETA) -->
             <button id="btn-exit-cinema" onclick="exitCinemaMode()"
-                class="hidden-view opacity-0 absolute top-5 right-5 z-30 px-5 py-2.5 rounded-full font-black text-sm uppercase tracking-wider bg-yellow-400 hover:bg-yellow-300 text-black border-2 border-black shadow-[0_4px_20px_rgba(0,0,0,0.75)] transition-all duration-300 flex items-center gap-1.5">
+                class="hidden-view opacity-0 absolute top-3 right-3 sm:top-5 sm:right-5 z-30 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-black text-xs sm:text-sm uppercase tracking-wider bg-yellow-400 hover:bg-yellow-300 text-black border-2 border-black shadow-[0_4px_20px_rgba(0,0,0,0.75)] transition-all duration-300 flex items-center gap-1.5">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor" stroke-width="3">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -660,7 +778,7 @@
                 Volver
             </button>
 
-            <div id="roulette-container">
+            <div id="roulette-container" class="mt-8 lg:mt-0">
                 <div class="pointer"></div>
                 <canvas id="roulette-canvas" width="800" height="800" class="w-full h-full"></canvas>
                 <button id="spin-btn" onclick="spinRoulette()" class="play-button-center">
@@ -670,10 +788,10 @@
 
             <!-- TARJETA TICKER NOMBRES -->
             <div id="ticker-card"
-                class="mt-6 bg-black/75 border-4 border-yellow-500/80 rounded-2xl px-8 w-[92%] max-w-6xl h-24 flex items-center justify-center overflow-hidden text-center shadow-[0_0_30px_rgba(234,179,8,0.2)] backdrop-blur-md opacity-0 transition-opacity duration-300 pointer-events-none shrink-0">
+                class="mt-4 sm:mt-6 bg-black/75 border-2 sm:border-4 border-yellow-500/80 rounded-2xl px-4 sm:px-8 w-[96%] sm:w-[92%] max-w-6xl h-16 sm:h-20 lg:h-24 flex items-center justify-center overflow-hidden text-center shadow-[0_0_30px_rgba(234,179,8,0.2)] backdrop-blur-md opacity-0 transition-opacity duration-300 pointer-events-none shrink-0">
                 <span id="ticker-name"
                     class="font-black text-white uppercase tracking-wide drop-shadow-md transition-colors whitespace-nowrap leading-none"
-                    style="font-size: 2.75rem;">---</span>
+                    style="font-size: clamp(1.25rem, 5vw, 2.75rem);">---</span>
             </div>
         </div>
     </main>
@@ -681,32 +799,43 @@
     <!-- ==========================================
          CONTENEDOR MONEDA 3D (CARA O CRUZ)
          ========================================== -->
-    <main id="view-moneda" class="flex-1 h-[90vh] hidden-view flex flex-col items-center justify-between p-6 md:p-8 relative z-10 overflow-hidden">
+    <main id="view-moneda" class="flex-1 min-h-0 hidden-view flex flex-col items-center justify-between p-3 sm:p-5 lg:p-8 relative z-10 overflow-y-auto safe-bottom gap-2 sm:gap-3">
 
         <!-- Barra superior de estadísticas -->
-        <div class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-4 bg-black/55 backdrop-blur-md border border-yellow-500/35 rounded-2xl px-6 py-3 shadow-xl">
-            <div class="flex items-center gap-5">
+        <div class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 sm:gap-4 bg-black/55 backdrop-blur-md border border-yellow-500/35 rounded-2xl px-3.5 py-2 sm:px-6 sm:py-3 shadow-xl shrink-0">
+            <div class="flex items-center gap-3 sm:gap-5">
                 <div class="text-center">
-                    <div class="text-[11px] uppercase tracking-widest text-gray-400 font-bold">Ronda</div>
-                    <div id="coin-round" class="text-2xl font-black text-yellow-400">0</div>
+                    <div class="text-[10px] sm:text-[11px] uppercase tracking-widest text-gray-400 font-bold">Ronda</div>
+                    <div id="coin-round" class="text-xl sm:text-2xl font-black text-yellow-400">0</div>
                 </div>
-                <div class="h-8 w-px bg-gray-700"></div>
-                <div class="flex items-center gap-4 text-sm md:text-base font-bold">
+                <div class="h-7 sm:h-8 w-px bg-gray-700"></div>
+                <div class="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm md:text-base font-bold">
                     <span class="text-yellow-300">👑 Caras: <span id="coin-heads-count" class="text-white font-black">0</span></span>
                     <span class="text-slate-300">✦ Cruces: <span id="coin-tails-count" class="text-white font-black">0</span></span>
                 </div>
             </div>
-            <button onclick="resetCoinGame()" class="px-4 py-2 rounded-xl bg-red-600/85 hover:bg-red-500 text-white font-bold text-sm transition-colors flex items-center gap-1.5 border border-red-400/40 shadow-md">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                Reiniciar rondas
+            <button onclick="resetCoinGame()" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-red-600/85 hover:bg-red-500 text-white font-bold text-xs sm:text-sm transition-colors flex items-center gap-1.5 border border-red-400/40 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                <span class="hidden sm:inline">Reiniciar rondas</span>
+                <span class="sm:hidden">Reiniciar</span>
             </button>
         </div>
 
+        <!-- Mini-guía de posturas en smartphone (< md) -->
+        <div class="flex md:hidden w-full max-w-md gap-2 shrink-0">
+            <div class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-black/55 border border-yellow-500/40 text-xs font-bold text-yellow-300">
+                <span>👑</span> <span>CARA: Cabeza</span>
+            </div>
+            <div class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-black/55 border border-slate-400/40 text-xs font-bold text-slate-200">
+                <span>✦</span> <span>CRUZ: Cintura</span>
+            </div>
+        </div>
+
         <!-- Zona central: Tarjetas de postura + Moneda 3D gigante -->
-        <div class="w-full max-w-6xl flex-1 flex items-center justify-center gap-6 md:gap-12 my-2">
+        <div class="w-full max-w-6xl flex-1 flex items-center justify-center gap-6 md:gap-12 my-1 min-h-0">
 
             <!-- Guía CARA -->
-            <div id="coin-card-heads" class="hidden md:flex flex-col items-center justify-center w-64 p-6 rounded-3xl bg-black/55 border-2 border-yellow-500/40 backdrop-blur-md text-center transition-all duration-300 shadow-xl">
+            <div id="coin-card-heads" class="hidden md:flex flex-col items-center justify-center w-52 lg:w-64 p-5 lg:p-6 rounded-3xl bg-black/55 border-2 border-yellow-500/40 backdrop-blur-md text-center transition-all duration-300 shadow-xl">
                 <div class="text-5xl mb-2">👑</div>
                 <div class="text-3xl font-black text-yellow-400 tracking-wider">CARA</div>
                 <div class="mt-2 text-sm text-gray-300 font-semibold bg-yellow-500/15 border border-yellow-400/30 rounded-full px-4 py-1">Manos en la cabeza</div>
@@ -720,14 +849,14 @@
                             <!-- CARA -->
                             <div class="coin-face coin-front">
                                 <div class="coin-inner-ring"></div>
-                                <div class="text-6xl md:text-7xl drop-shadow-md select-none">👑</div>
-                                <div class="text-4xl md:text-5xl font-black text-amber-950 tracking-widest mt-1 drop-shadow-sm">CARA</div>
+                                <div class="text-5xl sm:text-6xl md:text-7xl drop-shadow-md select-none">👑</div>
+                                <div class="text-2xl sm:text-4xl md:text-5xl font-black text-amber-950 tracking-widest mt-1 drop-shadow-sm">CARA</div>
                             </div>
                             <!-- CRUZ -->
                             <div class="coin-face coin-back">
                                 <div class="coin-inner-ring"></div>
-                                <div class="text-6xl md:text-7xl drop-shadow-md select-none text-slate-900">✦</div>
-                                <div class="text-4xl md:text-5xl font-black text-slate-900 tracking-widest mt-1 drop-shadow-sm">CRUZ</div>
+                                <div class="text-5xl sm:text-6xl md:text-7xl drop-shadow-md select-none text-slate-900">✦</div>
+                                <div class="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-widest mt-1 drop-shadow-sm">CRUZ</div>
                             </div>
                         </div>
                     </div>
@@ -736,7 +865,7 @@
             </div>
 
             <!-- Guía CRUZ -->
-            <div id="coin-card-tails" class="hidden md:flex flex-col items-center justify-center w-64 p-6 rounded-3xl bg-black/55 border-2 border-slate-400/40 backdrop-blur-md text-center transition-all duration-300 shadow-xl">
+            <div id="coin-card-tails" class="hidden md:flex flex-col items-center justify-center w-52 lg:w-64 p-5 lg:p-6 rounded-3xl bg-black/55 border-2 border-slate-400/40 backdrop-blur-md text-center transition-all duration-300 shadow-xl">
                 <div class="text-5xl mb-2 text-slate-200">✦</div>
                 <div class="text-3xl font-black text-slate-200 tracking-wider">CRUZ</div>
                 <div class="mt-2 text-sm text-gray-300 font-semibold bg-slate-500/20 border border-slate-400/30 rounded-full px-4 py-1">Manos en la cintura</div>
@@ -745,20 +874,20 @@
         </div>
 
         <!-- Resultado + Botón lanzar + Historial -->
-        <div class="w-full max-w-4xl flex flex-col items-center gap-4">
-            <div id="coin-result-banner" class="h-14 flex items-center justify-center">
-                <span class="text-2xl md:text-3xl font-black text-gray-300 uppercase tracking-widest bg-black/45 px-8 py-2 rounded-full border border-gray-600/50 backdrop-blur-sm">
+        <div class="w-full max-w-4xl flex flex-col items-center gap-2.5 sm:gap-4 shrink-0">
+            <div id="coin-result-banner" class="min-h-[44px] sm:h-14 flex items-center justify-center text-center">
+                <span class="text-sm sm:text-xl md:text-3xl font-black text-gray-300 uppercase tracking-wider md:tracking-widest bg-black/45 px-4 sm:px-8 py-2 rounded-full border border-gray-600/50 backdrop-blur-sm">
                     ¡Todos en pie! Elige Cara o Cruz
                 </span>
             </div>
 
             <button id="btn-flip-coin" onclick="flipCoin()"
-                class="w-full max-w-md bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 text-black font-black py-4 px-10 rounded-full text-2xl md:text-3xl uppercase tracking-wider shadow-[0_0_35px_rgba(250,204,21,0.5)] transition-all transform active:scale-95 border-4 border-yellow-200">
+                class="w-full max-w-md bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-400 text-black font-black py-3 sm:py-4 px-6 sm:px-10 rounded-full text-lg sm:text-2xl md:text-3xl uppercase tracking-wider shadow-[0_0_35px_rgba(250,204,21,0.5)] transition-all transform active:scale-95 border-4 border-yellow-200">
                 🪙 LANZAR MONEDA
             </button>
 
             <!-- Historial visual -->
-            <div class="w-full bg-black/50 border border-gray-700/60 rounded-2xl px-4 py-2.5 backdrop-blur-md flex items-center gap-3 overflow-x-auto min-h-[52px]">
+            <div class="w-full bg-black/50 border border-gray-700/60 rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 backdrop-blur-md flex items-center gap-2 sm:gap-3 overflow-x-auto min-h-[44px] sm:min-h-[52px]">
                 <span class="text-xs uppercase font-bold text-gray-400 shrink-0">Historial:</span>
                 <div id="coin-history" class="flex items-center gap-2">
                     <span class="text-xs text-gray-500 italic">Aún no hay tiradas...</span>
@@ -770,76 +899,77 @@
     <!-- ==========================================
          CONTENEDOR MAYOR O MENOR (CARTAS DE CASINO)
          ========================================== -->
-    <main id="view-cartas" class="flex-1 h-[90vh] hidden-view flex flex-col items-center justify-between p-5 md:p-7 relative z-10 overflow-hidden">
+    <main id="view-cartas" class="flex-1 min-h-0 hidden-view flex flex-col items-center justify-between p-3 sm:p-5 lg:p-7 relative z-10 overflow-y-auto safe-bottom gap-2 sm:gap-3">
 
         <!-- Barra superior: Modo + Racha + Récord + Mazo + Reiniciar -->
-        <div class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-3 bg-black/60 backdrop-blur-md border border-yellow-500/35 rounded-2xl px-5 py-3 shadow-xl">
-            <div class="flex items-center gap-3 flex-wrap">
+        <div class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-2 sm:gap-3 bg-black/60 backdrop-blur-md border border-yellow-500/35 rounded-2xl px-3 sm:px-5 py-2 sm:py-3 shadow-xl shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
                 <button id="btn-card-mode" onclick="toggleCardGameMode()"
-                    class="px-4 py-2 rounded-xl font-bold text-sm bg-purple-600/90 hover:bg-purple-500 text-white border border-purple-400/50 transition-colors shadow-md">
+                    class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl font-bold text-xs sm:text-sm bg-purple-600/90 hover:bg-purple-500 text-white border border-purple-400/50 transition-colors shadow-md">
                     Modo: Concursante (Racha)
                 </button>
-                <div class="flex items-center gap-4 text-sm md:text-base font-bold bg-gray-900/70 px-4 py-1.5 rounded-xl border border-gray-700/60">
-                    <span id="card-streak-wrap" class="text-emerald-400">🔥 Racha: <span id="card-streak" class="text-white font-black text-lg">0</span></span>
-                    <span id="card-best-wrap" class="text-yellow-400">🏆 Récord: <span id="card-best" class="text-white font-black text-lg">0</span></span>
-                    <span class="text-gray-300">🃏 Mazo: <span id="card-deck-count" class="text-white font-black">51</span>/52</span>
+                <div class="flex items-center gap-2.5 sm:gap-4 text-xs sm:text-sm md:text-base font-bold bg-gray-900/70 px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl border border-gray-700/60">
+                    <span id="card-streak-wrap" class="text-emerald-400">🔥 <span class="hidden sm:inline">Racha: </span><span id="card-streak" class="text-white font-black text-sm sm:text-lg">0</span></span>
+                    <span id="card-best-wrap" class="text-yellow-400">🏆 <span class="hidden sm:inline">Récord: </span><span id="card-best" class="text-white font-black text-sm sm:text-lg">0</span></span>
+                    <span class="text-gray-300">🃏 <span class="hidden sm:inline">Mazo: </span><span id="card-deck-count" class="text-white font-black">51</span>/52</span>
                 </div>
             </div>
-            <button onclick="resetCardGame()" class="px-4 py-2 rounded-xl bg-red-600/85 hover:bg-red-500 text-white font-bold text-sm transition-colors flex items-center gap-1.5 border border-red-400/40 shadow-md">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                Nueva baraja
+            <button onclick="resetCardGame()" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-red-600/85 hover:bg-red-500 text-white font-bold text-xs sm:text-sm transition-colors flex items-center gap-1.5 border border-red-400/40 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                <span class="hidden sm:inline">Nueva baraja</span>
+                <span class="sm:hidden">Baraja</span>
             </button>
         </div>
 
         <!-- Zona central: Carta Actual vs Siguiente Carta 3D -->
-        <div class="w-full max-w-5xl flex-1 flex flex-col items-center justify-center gap-5">
+        <div class="w-full max-w-5xl flex-1 flex flex-col items-center justify-center gap-3 sm:gap-5 min-h-0">
 
-            <div class="flex items-center justify-center gap-6 md:gap-14">
+            <div class="flex items-center justify-center gap-2.5 sm:gap-6 md:gap-14 w-full">
 
                 <!-- CARTA ACTUAL -->
-                <div class="flex flex-col items-center gap-2">
-                    <span class="text-xs md:text-sm font-black uppercase tracking-widest text-yellow-400 bg-black/60 px-4 py-1 rounded-full border border-yellow-500/40">Carta Actual</span>
+                <div class="flex flex-col items-center gap-1.5 sm:gap-2">
+                    <span class="text-[10px] sm:text-xs md:text-sm font-black uppercase tracking-widest text-yellow-400 bg-black/60 px-2.5 sm:px-4 py-0.5 sm:py-1 rounded-full border border-yellow-500/40">Carta Actual</span>
                     <div class="card-scene">
                         <div id="card-current-box" class="playing-card-static">
                             <div class="flex flex-col items-start leading-none">
-                                <span id="card-cur-rank-top" class="text-4xl font-black card-suit-red">7</span>
-                                <span id="card-cur-suit-top" class="text-2xl card-suit-red">♥</span>
+                                <span id="card-cur-rank-top" class="text-2xl sm:text-3xl md:text-4xl font-black card-suit-red">7</span>
+                                <span id="card-cur-suit-top" class="text-lg sm:text-xl md:text-2xl card-suit-red">♥</span>
                             </div>
-                            <div id="card-cur-center" class="text-8xl text-center select-none card-suit-red leading-none">♥</div>
+                            <div id="card-cur-center" class="text-5xl sm:text-7xl md:text-8xl text-center select-none card-suit-red leading-none">♥</div>
                             <div class="flex flex-col items-end leading-none rotate-180">
-                                <span id="card-cur-rank-bot" class="text-4xl font-black card-suit-red">7</span>
-                                <span id="card-cur-suit-bot" class="text-2xl card-suit-red">♥</span>
+                                <span id="card-cur-rank-bot" class="text-2xl sm:text-3xl md:text-4xl font-black card-suit-red">7</span>
+                                <span id="card-cur-suit-bot" class="text-lg sm:text-xl md:text-2xl card-suit-red">♥</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- FLECHA CENTRAL / RESULTADO -->
-                <div class="flex flex-col items-center justify-center w-24 md:w-36 text-center">
-                    <div id="card-vs-badge" class="text-4xl md:text-5xl font-black text-yellow-400 drop-shadow-lg">VS</div>
+                <div class="flex flex-col items-center justify-center w-10 sm:w-20 md:w-36 text-center shrink-0">
+                    <div id="card-vs-badge" class="text-2xl sm:text-4xl md:text-5xl font-black text-yellow-400 drop-shadow-lg">VS</div>
                 </div>
 
                 <!-- SIGUIENTE CARTA (3D FLIP) -->
-                <div class="flex flex-col items-center gap-2">
-                    <span class="text-xs md:text-sm font-black uppercase tracking-widest text-gray-300 bg-black/60 px-4 py-1 rounded-full border border-gray-600/60">Siguiente Carta</span>
+                <div class="flex flex-col items-center gap-1.5 sm:gap-2">
+                    <span class="text-[10px] sm:text-xs md:text-sm font-black uppercase tracking-widest text-gray-300 bg-black/60 px-2.5 sm:px-4 py-0.5 sm:py-1 rounded-full border border-gray-600/60">Siguiente</span>
                     <div class="card-scene">
                         <div id="card-next-3d" class="playing-card-3d">
                             <!-- REVERSO CASINO -->
                             <div class="playing-card-face playing-card-back">
                                 <div class="w-[82%] h-[86%] border-2 border-yellow-400/70 rounded-xl flex items-center justify-center bg-black/20">
-                                    <span class="text-6xl text-yellow-400 drop-shadow-lg select-none">♦</span>
+                                    <span class="text-4xl sm:text-5xl md:text-6xl text-yellow-400 drop-shadow-lg select-none">♦</span>
                                 </div>
                             </div>
                             <!-- CARA REVELADA -->
                             <div id="card-next-front" class="playing-card-face playing-card-front">
                                 <div class="flex flex-col items-start leading-none">
-                                    <span id="card-next-rank-top" class="text-4xl font-black card-suit-black">K</span>
-                                    <span id="card-next-suit-top" class="text-2xl card-suit-black">♠</span>
+                                    <span id="card-next-rank-top" class="text-2xl sm:text-3xl md:text-4xl font-black card-suit-black">K</span>
+                                    <span id="card-next-suit-top" class="text-lg sm:text-xl md:text-2xl card-suit-black">♠</span>
                                 </div>
-                                <div id="card-next-center" class="text-8xl text-center select-none card-suit-black leading-none">♠</div>
+                                <div id="card-next-center" class="text-5xl sm:text-7xl md:text-8xl text-center select-none card-suit-black leading-none">♠</div>
                                 <div class="flex flex-col items-end leading-none rotate-180">
-                                    <span id="card-next-rank-bot" class="text-4xl font-black card-suit-black">K</span>
-                                    <span id="card-next-suit-bot" class="text-2xl card-suit-black">♠</span>
+                                    <span id="card-next-rank-bot" class="text-2xl sm:text-3xl md:text-4xl font-black card-suit-black">K</span>
+                                    <span id="card-next-suit-bot" class="text-lg sm:text-xl md:text-2xl card-suit-black">♠</span>
                                 </div>
                             </div>
                         </div>
@@ -849,33 +979,33 @@
             </div>
 
             <!-- Banner de resultado -->
-            <div id="card-result-banner" class="h-12 flex items-center justify-center">
-                <span class="text-xl md:text-2xl font-black text-gray-200 uppercase tracking-wider bg-black/55 px-7 py-2 rounded-full border border-gray-600/60 backdrop-blur-sm">
+            <div id="card-result-banner" class="min-h-[40px] sm:h-12 flex items-center justify-center text-center px-2">
+                <span class="text-xs sm:text-lg md:text-2xl font-black text-gray-200 uppercase tracking-wider bg-black/55 px-4 sm:px-7 py-1.5 sm:py-2 rounded-full border border-gray-600/60 backdrop-blur-sm">
                     ¿La siguiente carta será MAYOR o MENOR?
                 </span>
             </div>
 
             <!-- Botones Modo Concursante -->
-            <div id="card-controls-player" class="flex items-center justify-center gap-5 w-full max-w-2xl">
+            <div id="card-controls-player" class="flex items-center justify-center gap-3 sm:gap-5 w-full max-w-2xl">
                 <button id="btn-card-lower" onclick="guessCard('lower')"
-                    class="flex-1 bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-black py-4 px-8 rounded-2xl text-2xl md:text-3xl uppercase tracking-wider shadow-[0_0_25px_rgba(225,29,72,0.45)] transition-all transform active:scale-95 border-2 border-rose-300/60 flex items-center justify-center gap-3">
+                    class="flex-1 bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-black py-3 sm:py-4 px-4 sm:px-8 rounded-2xl text-lg sm:text-2xl md:text-3xl uppercase tracking-wider shadow-[0_0_25px_rgba(225,29,72,0.45)] transition-all transform active:scale-95 border-2 border-rose-300/60 flex items-center justify-center gap-2 sm:gap-3">
                     <span>▼</span> MENOR
                 </button>
                 <button id="btn-card-higher" onclick="guessCard('higher')"
-                    class="flex-1 bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-black py-4 px-8 rounded-2xl text-2xl md:text-3xl uppercase tracking-wider shadow-[0_0_25px_rgba(16,185,129,0.45)] transition-all transform active:scale-95 border-2 border-emerald-300/60 flex items-center justify-center gap-3">
+                    class="flex-1 bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white font-black py-3 sm:py-4 px-4 sm:px-8 rounded-2xl text-lg sm:text-2xl md:text-3xl uppercase tracking-wider shadow-[0_0_25px_rgba(16,185,129,0.45)] transition-all transform active:scale-95 border-2 border-emerald-300/60 flex items-center justify-center gap-2 sm:gap-3">
                     <span>▲</span> MAYOR
                 </button>
             </div>
 
             <!-- Botón Modo Toda la Sala -->
             <div id="card-controls-crowd" class="hidden-view flex flex-col items-center gap-2 w-full max-w-2xl">
-                <div class="flex gap-6 text-sm font-bold text-gray-200 bg-black/50 px-5 py-1.5 rounded-full border border-gray-600/50">
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-6 text-xs sm:text-sm font-bold text-gray-200 bg-black/50 px-3 sm:px-5 py-1.5 rounded-full border border-gray-600/50 text-center">
                     <span class="text-emerald-400">▲ MAYOR = Brazos arriba</span>
-                    <span class="text-gray-500">|</span>
+                    <span class="text-gray-500 hidden sm:inline">|</span>
                     <span class="text-rose-400">▼ MENOR = Brazos cruzados</span>
                 </div>
                 <button id="btn-card-reveal" onclick="guessCard('reveal')"
-                    class="w-full max-w-md bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-black font-black py-4 px-8 rounded-2xl text-2xl uppercase tracking-wider shadow-[0_0_30px_rgba(250,204,21,0.45)] transition-all transform active:scale-95 border-2 border-yellow-200">
+                    class="w-full max-w-md bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-black font-black py-3 sm:py-4 px-6 sm:px-8 rounded-2xl text-lg sm:text-2xl uppercase tracking-wider shadow-[0_0_30px_rgba(250,204,21,0.45)] transition-all transform active:scale-95 border-2 border-yellow-200">
                     🃏 SACAR SIGUIENTE CARTA
                 </button>
             </div>
@@ -883,8 +1013,8 @@
         </div>
 
         <!-- Barra inferior: Escala de valores + Historial de cartas -->
-        <div class="w-full max-w-6xl flex flex-col md:flex-row items-center justify-between gap-3 bg-black/55 border border-gray-700/60 rounded-2xl px-5 py-2.5 backdrop-blur-md">
-            <div class="text-xs text-gray-300 font-bold tracking-wider whitespace-nowrap">
+        <div class="w-full max-w-6xl flex flex-col md:flex-row items-center justify-between gap-2 sm:gap-3 bg-black/55 border border-gray-700/60 rounded-2xl px-3.5 sm:px-5 py-2 sm:py-2.5 backdrop-blur-md shrink-0">
+            <div class="text-[11px] sm:text-xs text-gray-300 font-bold tracking-wider text-center md:text-left">
                 Orden: <span class="text-yellow-400">2 &lt; 3 &lt; 4 &lt; 5 &lt; 6 &lt; 7 &lt; 8 &lt; 9 &lt; 10 &lt; J &lt; Q &lt; K &lt; A (As más alta)</span> · <span class="text-emerald-400">Empate salva</span>
             </div>
             <div class="flex items-center gap-2 overflow-x-auto max-w-full">
@@ -896,15 +1026,15 @@
 
     <!-- Modal de Ganador Sorteo -->
     <div id="winner-modal"
-        class="fixed inset-0 bg-black/40 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-500">
-        <div class="bg-gray-900/90 backdrop-blur-xl border-4 border-yellow-500 rounded-3xl p-12 text-center shadow-2xl max-w-5xl min-w-[50vw] mx-6 transform scale-90 transition-transform duration-500"
+        class="fixed inset-0 bg-black/40 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-500 p-4">
+        <div class="bg-gray-900/90 backdrop-blur-xl border-4 border-yellow-500 rounded-3xl p-6 sm:p-10 lg:p-12 text-center shadow-2xl max-w-5xl w-full md:w-auto md:min-w-[50vw] max-h-[90dvh] overflow-y-auto transform scale-90 transition-transform duration-500"
             id="winner-modal-content">
-            <h2 class="text-4xl text-gray-300 font-bold mb-4">¡TENEMOS UN GANADOR/A!</h2>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl text-gray-300 font-bold mb-3 sm:mb-4">¡TENEMOS UN GANADOR/A!</h2>
             <div id="winner-name"
-                class="text-6xl font-black text-yellow-400 mb-8 py-6 uppercase break-words drop-shadow-lg leading-tight">
+                class="text-3xl sm:text-5xl lg:text-6xl font-black text-yellow-400 mb-6 sm:mb-8 py-4 sm:py-6 uppercase break-words drop-shadow-lg leading-tight">
                 Nombre</div>
             <button onclick="closeWinnerModal()"
-                class="bg-white/90 text-black font-bold py-3 px-8 rounded-full text-xl hover:bg-white transition-colors shadow-lg">
+                class="bg-white/90 text-black font-bold py-3 px-8 rounded-full text-lg sm:text-xl hover:bg-white transition-colors shadow-lg">
                 Continuar
             </button>
         </div>
@@ -912,27 +1042,27 @@
 
     <!-- Modal de Prueba Oculta (Bingo Cantinela) -->
     <div id="challenge-modal"
-        class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-500">
-        <div class="bg-gray-900/95 backdrop-blur-xl border-4 border-red-500 rounded-3xl p-12 text-center shadow-[0_0_80px_rgba(239,68,68,0.7)] max-w-4xl min-w-[60vw] transform scale-90 transition-transform duration-500"
+        class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-500 p-4">
+        <div class="bg-gray-900/95 backdrop-blur-xl border-4 border-red-500 rounded-3xl p-6 sm:p-10 lg:p-12 text-center shadow-[0_0_80px_rgba(239,68,68,0.7)] max-w-4xl w-full md:w-auto md:min-w-[60vw] max-h-[90dvh] overflow-y-auto transform scale-90 transition-transform duration-500"
             id="challenge-modal-content">
-            <h2 class="text-5xl text-red-500 font-black mb-4 animate-pulse uppercase tracking-widest drop-shadow-md">
+            <h2 class="text-2xl sm:text-4xl lg:text-5xl text-red-500 font-black mb-3 sm:mb-4 animate-pulse uppercase tracking-widest drop-shadow-md">
                 ¡NÚMERO TRAMPA!</h2>
-            <div id="challenge-number-display" class="text-8xl font-black text-yellow-400 mb-2 drop-shadow-lg">Nº --
+            <div id="challenge-number-display" class="text-5xl sm:text-7xl lg:text-8xl font-black text-yellow-400 mb-2 drop-shadow-lg">Nº --
             </div>
-            <div class="text-3xl text-gray-300 font-bold mb-8 uppercase tracking-wide">¡Todo el que lo tenga hace la
+            <div class="text-lg sm:text-2xl lg:text-3xl text-gray-300 font-bold mb-5 sm:mb-8 uppercase tracking-wide">¡Todo el que lo tenga hace la
                 prueba!</div>
             <div id="challenge-text"
-                class="text-5xl font-black text-white mb-10 py-4 uppercase break-words drop-shadow-lg leading-tight">
+                class="text-2xl sm:text-4xl lg:text-5xl font-black text-white mb-6 sm:mb-10 py-3 sm:py-4 uppercase break-words drop-shadow-lg leading-tight">
                 Prueba...</div>
 
-            <div class="flex justify-center gap-4">
+            <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
                 <button id="btn-cumplir" onclick="closeChallengeModal(true)"
-                    class="bg-red-600/90 text-white font-bold py-4 px-10 rounded-full text-2xl hover:bg-red-500 transition-colors shadow-lg">
+                    class="bg-red-600/90 text-white font-bold py-3 sm:py-4 px-8 sm:px-10 rounded-full text-lg sm:text-2xl hover:bg-red-500 transition-colors shadow-lg">
                     ¡A cumplir!
                 </button>
                 <button id="btn-ir-ruleta" onclick="goToRouletteFromChallenge()"
-                    class="hidden-view bg-blue-600/90 text-white font-bold py-4 px-10 rounded-full text-2xl hover:bg-blue-500 transition-colors shadow-lg flex items-center gap-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                    class="hidden-view bg-blue-600/90 text-white font-bold py-3 sm:py-4 px-8 sm:px-10 rounded-full text-lg sm:text-2xl hover:bg-blue-500 transition-colors shadow-lg flex items-center justify-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-8 sm:w-8" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -945,13 +1075,13 @@
 
     <!-- MODAL DE AJUSTES -->
     <div id="settings-modal"
-        class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-300">
-        <div class="bg-gray-900 border border-gray-700 rounded-2xl w-full max-w-4xl h-[85vh] flex flex-col p-6 shadow-2xl transform scale-90 transition-transform duration-300 relative"
+        class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-300 p-3 sm:p-6">
+        <div class="bg-gray-900 border border-gray-700 rounded-2xl w-full max-w-4xl h-[90dvh] sm:h-[85dvh] flex flex-col p-4 sm:p-6 shadow-2xl transform scale-90 transition-transform duration-300 relative"
             id="settings-content">
 
-            <div class="flex justify-between items-center mb-4 border-b border-gray-700 pb-4">
-                <h2 class="text-2xl font-bold text-yellow-400 flex items-center gap-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-gray-300" viewBox="0 0 20 20"
+            <div class="flex justify-between items-center mb-3 sm:mb-4 border-b border-gray-700 pb-3 sm:pb-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-yellow-400 flex items-center gap-2 sm:gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-7 sm:w-7 text-gray-300" viewBox="0 0 20 20"
                         fill="currentColor">
                         <path fill-rule="evenodd"
                             d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
@@ -970,15 +1100,15 @@
             </div>
 
             <!-- TABS -->
-            <div class="flex gap-4 mb-4 border-b border-gray-700 pb-2">
+            <div class="flex gap-2 sm:gap-4 mb-4 border-b border-gray-700 pb-2 overflow-x-auto shrink-0">
                 <button onclick="switchSettingsTab('voz')" id="tab-voz"
-                    class="text-white font-bold pb-2 border-b-4 border-blue-500 text-lg px-4 transition-colors">Voz y
+                    class="text-white font-bold pb-2 border-b-4 border-blue-500 text-sm sm:text-lg px-2.5 sm:px-4 transition-colors whitespace-nowrap">Voz y
                     Tiempo</button>
                 <button onclick="switchSettingsTab('pruebas')" id="tab-pruebas"
-                    class="text-gray-500 font-bold pb-2 border-b-4 border-transparent hover:text-gray-300 text-lg px-4 transition-colors">Pruebas
+                    class="text-gray-500 font-bold pb-2 border-b-4 border-transparent hover:text-gray-300 text-sm sm:text-lg px-2.5 sm:px-4 transition-colors whitespace-nowrap">Pruebas
                     Ocultas</button>
                 <button onclick="switchSettingsTab('frases')" id="tab-frases"
-                    class="text-gray-500 font-bold pb-2 border-b-4 border-transparent hover:text-gray-300 text-lg px-4 transition-colors">Frases
+                    class="text-gray-500 font-bold pb-2 border-b-4 border-transparent hover:text-gray-300 text-sm sm:text-lg px-2.5 sm:px-4 transition-colors whitespace-nowrap">Frases
                     Cantinela</button>
             </div>
 
@@ -1084,10 +1214,10 @@
 
     <!-- MODAL QR CARTONES DIGITALES -->
     <div id="qr-modal" style="display:none;"
-        class="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-50"
+        class="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-50 p-4"
         onclick="closeQrModalIfOutside(event)">
         <div id="qr-modal-content"
-            class="relative bg-gray-900/95 border border-emerald-500/40 rounded-3xl p-8 text-center shadow-[0_0_60px_rgba(16,185,129,0.25)] max-w-sm w-full mx-4"
+            class="relative bg-gray-900/95 border border-emerald-500/40 rounded-3xl p-6 sm:p-8 text-center shadow-[0_0_60px_rgba(16,185,129,0.25)] max-w-sm w-full max-h-[90dvh] overflow-y-auto"
             style="transform:scale(0.85); opacity:0; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease;">
             <!-- Cierre -->
             <button onclick="closeQrModal()"
@@ -1122,9 +1252,9 @@
 
     <!-- MODAL REANUDAR PARTIDA GUARDADA -->
     <div id="resume-modal"
-        class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-300">
+        class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-300 p-4">
         <div id="resume-modal-content"
-            class="bg-gray-900/95 backdrop-blur-xl border-4 border-yellow-500 rounded-3xl p-8 md:p-10 text-center shadow-[0_0_60px_rgba(234,179,8,0.35)] max-w-xl w-full mx-4 transform scale-90 transition-transform duration-300">
+            class="bg-gray-900/95 backdrop-blur-xl border-4 border-yellow-500 rounded-3xl p-5 sm:p-8 md:p-10 text-center shadow-[0_0_60px_rgba(234,179,8,0.35)] max-w-xl w-full max-h-[90dvh] overflow-y-auto transform scale-90 transition-transform duration-300">
             <div
                 class="w-16 h-16 mx-auto mb-4 rounded-full bg-yellow-500/20 border-2 border-yellow-400 flex items-center justify-center text-yellow-400">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24"
@@ -1178,9 +1308,9 @@
 
     <!-- MODAL DESCARGA INICIAL PARA MODO SIN CONEXIÓN (NAVEGADOR NUEVO) -->
     <div id="offline-setup-modal"
-        class="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-300">
+        class="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-300 p-4">
         <div id="offline-setup-content"
-            class="bg-gray-900/95 backdrop-blur-xl border-4 border-emerald-500 rounded-3xl p-8 md:p-10 text-center shadow-[0_0_70px_rgba(16,185,129,0.35)] max-w-xl w-full mx-4 transform scale-90 transition-transform duration-300">
+            class="bg-gray-900/95 backdrop-blur-xl border-4 border-emerald-500 rounded-3xl p-5 sm:p-8 md:p-10 text-center shadow-[0_0_70px_rgba(16,185,129,0.35)] max-w-xl w-full max-h-[90dvh] overflow-y-auto transform scale-90 transition-transform duration-300">
             <div
                 class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-emerald-400">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24"
@@ -1228,9 +1358,9 @@
 
     <!-- MODAL SELECTOR DE JUEGOS -->
     <div id="games-modal" onclick="closeGamesModalIfOutside(event)"
-        class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-300">
+        class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 hidden-view opacity-0 transition-opacity duration-300 p-3 sm:p-4">
         <div id="games-modal-content"
-            class="bg-gray-900/95 backdrop-blur-xl border-4 border-yellow-500/80 rounded-3xl p-6 md:p-8 shadow-[0_0_70px_rgba(234,179,8,0.3)] max-w-4xl w-full mx-4 transform scale-90 transition-transform duration-300">
+            class="bg-gray-900/95 backdrop-blur-xl border-4 border-yellow-500/80 rounded-3xl p-4 sm:p-6 md:p-8 shadow-[0_0_70px_rgba(234,179,8,0.3)] max-w-4xl w-full max-h-[90dvh] overflow-y-auto transform scale-90 transition-transform duration-300">
             <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
                 <h2 class="text-2xl md:text-3xl font-black text-yellow-400 uppercase tracking-wider flex items-center gap-3">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -1565,6 +1695,8 @@
 
             if (currentViewName === 'sorteo') {
                 drawRoulette();
+            } else {
+                closeSorteoDrawer();
             }
 
             updateGamesMenuBadges();
@@ -2125,7 +2257,8 @@
             }
             playBingoAudioFile(welcomeKey, welcomeText, isCantinelaMode ? 1.4 : 1.0, isCantinelaMode ? 1.05 : 1.0);
 
-            document.getElementById('toggleBingoBtn').className = "w-full bg-yellow-600/90 hover:bg-yellow-500 text-white font-bold py-5 px-4 rounded-2xl text-2xl shadow-lg transition-transform transform active:scale-95 flex justify-center items-center gap-3 backdrop-blur-sm";
+            document.getElementById('toggleBingoBtn').className = "col-span-2 lg:w-full bg-yellow-600/90 hover:bg-yellow-500 text-white font-bold py-3 sm:py-3.5 lg:py-5 px-4 rounded-xl lg:rounded-2xl text-base sm:text-xl lg:text-2xl shadow-lg transition-transform transform active:scale-95 flex justify-center items-center gap-2 sm:gap-3 backdrop-blur-sm order-1 lg:order-2";
+            requestScreenWakeLock();
             document.getElementById('playIcon').classList.add('hidden');
             document.getElementById('pauseIcon').classList.remove('hidden');
             document.getElementById('toggleBingoText').innerText = "PAUSAR (LÍNEA/BINGO)";
@@ -2155,7 +2288,8 @@
             countdownInterval = null;
 
             const btn = document.getElementById('toggleBingoBtn');
-            btn.className = "w-full bg-green-600/90 hover:bg-green-500 text-white font-bold py-5 px-4 rounded-2xl text-2xl shadow-lg transition-transform transform active:scale-95 flex justify-center items-center gap-3 backdrop-blur-sm";
+            btn.className = "col-span-2 lg:w-full bg-green-600/90 hover:bg-green-500 text-white font-bold py-3 sm:py-3.5 lg:py-5 px-4 rounded-xl lg:rounded-2xl text-base sm:text-xl lg:text-2xl shadow-lg transition-transform transform active:scale-95 flex justify-center items-center gap-2 sm:gap-3 backdrop-blur-sm order-1 lg:order-2";
+            releaseScreenWakeLock();
             document.getElementById('pauseIcon').classList.add('hidden');
             document.getElementById('playIcon').classList.remove('hidden');
 
@@ -2184,7 +2318,7 @@
             if (resetConfirmStage === 0) {
                 resetConfirmStage = 1;
                 text.innerText = "¿Seguro?";
-                btn.className = "w-3/4 bg-orange-500/90 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-xl text-lg shadow-lg transition-colors flex items-center justify-center gap-2 backdrop-blur-sm border border-orange-400/50";
+                btn.className = "w-full lg:w-3/4 bg-orange-500/90 hover:bg-orange-600 text-white font-bold py-2.5 sm:py-3 lg:py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-base lg:text-lg shadow-lg transition-colors flex items-center justify-center gap-1.5 sm:gap-2 backdrop-blur-sm border border-orange-400/50";
 
                 resetTimeout = setTimeout(() => {
                     cancelBingoReset();
@@ -2207,7 +2341,7 @@
             const text = document.getElementById('resetBingoText');
             resetConfirmStage = 0;
             text.innerText = "Reiniciar";
-            btn.className = "w-3/4 bg-red-600/90 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-xl text-lg shadow-lg transition-colors flex items-center justify-center gap-2 backdrop-blur-sm border border-red-500/50";
+            btn.className = "w-full lg:w-3/4 bg-red-600/90 hover:bg-red-700 text-white font-bold py-2.5 sm:py-3 lg:py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-base lg:text-lg shadow-lg transition-colors flex items-center justify-center gap-1.5 sm:gap-2 backdrop-blur-sm border border-red-500/50";
         }
 
 
@@ -2651,6 +2785,9 @@
                 buildRouletteBuffer();
                 drawRoulette();
                 renderLists();
+                if (window.innerWidth < 1024) {
+                    closeSorteoDrawer();
+                }
             }
         }
 
@@ -2786,40 +2923,62 @@
             tickerNameEl.innerText = name;
             const len = name.length;
             if (len <= 20) {
-                tickerNameEl.style.fontSize = '2.75rem';
+                tickerNameEl.style.fontSize = 'clamp(1.25rem, 5vw, 2.75rem)';
             } else if (len <= 28) {
-                tickerNameEl.style.fontSize = '2.2rem';
+                tickerNameEl.style.fontSize = 'clamp(1.05rem, 4.2vw, 2.2rem)';
             } else if (len <= 36) {
-                tickerNameEl.style.fontSize = '1.75rem';
+                tickerNameEl.style.fontSize = 'clamp(0.95rem, 3.6vw, 1.75rem)';
             } else if (len <= 48) {
-                tickerNameEl.style.fontSize = '1.35rem';
+                tickerNameEl.style.fontSize = 'clamp(0.85rem, 3vw, 1.35rem)';
             } else {
-                tickerNameEl.style.fontSize = '1.05rem';
+                tickerNameEl.style.fontSize = 'clamp(0.75rem, 2.5vw, 1.05rem)';
             }
+        }
+
+        function openSorteoDrawer() {
+            const sidebar = document.getElementById('sorteo-sidebar');
+            const backdrop = document.getElementById('sorteo-drawer-backdrop');
+            if (sidebar) sidebar.classList.add('drawer-open');
+            if (backdrop) backdrop.classList.remove('hidden-view');
+        }
+
+        function closeSorteoDrawer() {
+            const sidebar = document.getElementById('sorteo-sidebar');
+            const backdrop = document.getElementById('sorteo-drawer-backdrop');
+            if (sidebar) sidebar.classList.remove('drawer-open');
+            if (backdrop) backdrop.classList.add('hidden-view');
         }
 
         let isCinemaMode = false;
 
         function enterCinemaMode() {
+            closeSorteoDrawer();
+
             const header = document.getElementById('main-header');
             header.style.opacity = '0';
             header.style.height = '0px';
+            header.style.minHeight = '0px';
             header.style.paddingTop = '0px';
             header.style.paddingBottom = '0px';
             header.style.borderBottomWidth = '0px';
             header.style.pointerEvents = 'none';
 
+            const drawerBtn = document.getElementById('btn-open-sorteo-drawer');
+            if (drawerBtn) drawerBtn.classList.add('hidden-view');
+
             const sidebar = document.getElementById('sorteo-sidebar');
-            sidebar.style.opacity = '0';
-            sidebar.style.width = '0px';
-            sidebar.style.paddingLeft = '0px';
-            sidebar.style.paddingRight = '0px';
-            sidebar.style.borderRightWidth = '0px';
-            sidebar.style.pointerEvents = 'none';
+            if (window.innerWidth >= 1024) {
+                sidebar.style.opacity = '0';
+                sidebar.style.width = '0px';
+                sidebar.style.paddingLeft = '0px';
+                sidebar.style.paddingRight = '0px';
+                sidebar.style.borderRightWidth = '0px';
+                sidebar.style.pointerEvents = 'none';
+            }
 
             const mainArea = document.getElementById('sorteo-main-area');
-            mainArea.classList.remove('w-3/4');
-            mainArea.classList.add('w-full');
+            mainArea.classList.remove('lg:w-3/4');
+            mainArea.classList.add('lg:w-full');
 
             const exitBtn = document.getElementById('btn-exit-cinema');
             if (exitBtn) {
@@ -2830,6 +2989,7 @@
             }
 
             isCinemaMode = true;
+            requestScreenWakeLock();
         }
 
         function exitCinemaMode() {
@@ -2838,10 +2998,14 @@
             const header = document.getElementById('main-header');
             header.style.opacity = '';
             header.style.height = '';
+            header.style.minHeight = '';
             header.style.paddingTop = '';
             header.style.paddingBottom = '';
             header.style.borderBottomWidth = '';
             header.style.pointerEvents = '';
+
+            const drawerBtn = document.getElementById('btn-open-sorteo-drawer');
+            if (drawerBtn) drawerBtn.classList.remove('hidden-view');
 
             const sidebar = document.getElementById('sorteo-sidebar');
             sidebar.style.opacity = '';
@@ -2852,8 +3016,8 @@
             sidebar.style.pointerEvents = '';
 
             const mainArea = document.getElementById('sorteo-main-area');
-            mainArea.classList.remove('w-full');
-            mainArea.classList.add('w-3/4');
+            mainArea.classList.remove('lg:w-full');
+            mainArea.classList.add('lg:w-3/4');
 
             const exitBtn = document.getElementById('btn-exit-cinema');
             if (exitBtn) {
@@ -2864,6 +3028,7 @@
             }
 
             isCinemaMode = false;
+            releaseScreenWakeLock();
         }
 
         function spinRoulette() {
@@ -3247,8 +3412,8 @@
         // ==========================================
         // MODO SIN CONEXIÓN (SERVICE WORKER + DESCARGA EN CACHÉ)
         // ==========================================
-        const OFFLINE_CACHE_NAME = 'cenaverano-offline-v2';
-        const OFFLINE_PACK_VERSION = 'v2';
+        const OFFLINE_CACHE_NAME = 'cenaverano-offline-v3';
+        const OFFLINE_PACK_VERSION = 'v3';
         const OFFLINE_PACK_KEY = 'offlinePackVersion_cena2026';
         let isOfflineDownloading = false;
         let pendingResumeCheckAfterOffline = false;
@@ -3266,7 +3431,9 @@
                 './assets/fondo_casino.jpg',
                 './assets/ruleta_giro.mp3',
                 './assets/ruleta_ganador.mp3',
-                './assets/qr-cartones.png'
+                './assets/qr-cartones.png',
+                './assets/icon-192.png',
+                './assets/icon-512.png'
             ];
 
             const packs = ['elvira', 'alvaro', 'ximena'];
@@ -3605,12 +3772,12 @@
                     coinTailsCount++;
                     coinHistory.unshift('CRUZ');
                     tailsCard.classList.add('border-white', 'ring-4', 'ring-slate-200/50', 'scale-105', 'bg-slate-400/20');
-                    banner.innerHTML = '<span class="result-banner-pop text-4xl md:text-5xl font-black text-slate-100 uppercase tracking-widest bg-slate-800/90 px-10 py-2.5 rounded-full border-4 border-slate-200 shadow-[0_0_35px_rgba(226,232,240,0.5)]">✦ ¡CRUZ!</span>';
+                    banner.innerHTML = '<span class="result-banner-pop text-2xl sm:text-4xl md:text-5xl font-black text-slate-100 uppercase tracking-widest bg-slate-800/90 px-6 sm:px-10 py-2 sm:py-2.5 rounded-full border-4 border-slate-200 shadow-[0_0_35px_rgba(226,232,240,0.5)]">✦ ¡CRUZ!</span>';
                 } else {
                     coinHeadsCount++;
                     coinHistory.unshift('CARA');
                     headsCard.classList.add('border-yellow-400', 'ring-4', 'ring-yellow-400/50', 'scale-105', 'bg-yellow-500/20');
-                    banner.innerHTML = '<span class="result-banner-pop text-4xl md:text-5xl font-black text-black uppercase tracking-widest bg-yellow-400 px-10 py-2.5 rounded-full border-4 border-yellow-100 shadow-[0_0_40px_rgba(250,204,21,0.75)]">👑 ¡CARA!</span>';
+                    banner.innerHTML = '<span class="result-banner-pop text-2xl sm:text-4xl md:text-5xl font-black text-black uppercase tracking-widest bg-yellow-400 px-6 sm:px-10 py-2 sm:py-2.5 rounded-full border-4 border-yellow-100 shadow-[0_0_40px_rgba(250,204,21,0.75)]">👑 ¡CARA!</span>';
                 }
 
                 if (coinHistory.length > 20) coinHistory.pop();
@@ -3654,7 +3821,7 @@
             document.getElementById('coin-tails-count').innerText = '0';
             document.getElementById('coin-card-heads').classList.remove('border-yellow-400', 'ring-4', 'ring-yellow-400/50', 'scale-105', 'bg-yellow-500/20');
             document.getElementById('coin-card-tails').classList.remove('border-white', 'ring-4', 'ring-slate-200/50', 'scale-105', 'bg-slate-400/20');
-            document.getElementById('coin-result-banner').innerHTML = '<span class="text-2xl md:text-3xl font-black text-gray-300 uppercase tracking-widest bg-black/45 px-8 py-2 rounded-full border border-gray-600/50 backdrop-blur-sm">¡Todos en pie! Elige Cara o Cruz</span>';
+            document.getElementById('coin-result-banner').innerHTML = '<span class="text-sm sm:text-xl md:text-3xl font-black text-gray-300 uppercase tracking-wider md:tracking-widest bg-black/45 px-4 sm:px-8 py-2 rounded-full border border-gray-600/50 backdrop-blur-sm">¡Todos en pie! Elige Cara o Cruz</span>';
             renderCoinHistory();
         }
 
@@ -3737,12 +3904,12 @@
             if (nextFront) nextFront.style.borderColor = '#e2e8f0';
 
             document.getElementById('card-vs-badge').innerText = 'VS';
-            document.getElementById('card-vs-badge').className = 'text-4xl md:text-5xl font-black text-yellow-400 drop-shadow-lg';
+            document.getElementById('card-vs-badge').className = 'text-2xl sm:text-4xl md:text-5xl font-black text-yellow-400 drop-shadow-lg';
             document.getElementById('card-streak').innerText = '0';
             document.getElementById('card-best').innerText = cardBestStreak;
             document.getElementById('card-deck-count').innerText = cardDeck.length;
             document.getElementById('card-result-banner').innerHTML =
-                '<span class="text-xl md:text-2xl font-black text-gray-200 uppercase tracking-wider bg-black/55 px-7 py-2 rounded-full border border-gray-600/60 backdrop-blur-sm">¿La siguiente carta será MAYOR o MENOR?</span>';
+                '<span class="text-xs sm:text-lg md:text-2xl font-black text-gray-200 uppercase tracking-wider bg-black/55 px-4 sm:px-7 py-1.5 sm:py-2 rounded-full border border-gray-600/60 backdrop-blur-sm">¿La siguiente carta será MAYOR o MENOR?</span>';
 
             renderCardHistory();
             setCardControlsDisabled(false);
@@ -3765,14 +3932,14 @@
 
             if (cardGameMode === 'crowd') {
                 btn.innerText = 'Modo: Toda la Sala';
-                btn.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-amber-500 hover:bg-amber-400 text-black border border-yellow-200 transition-colors shadow-md';
+                btn.className = 'px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl font-bold text-xs sm:text-sm bg-amber-500 hover:bg-amber-400 text-black border border-yellow-200 transition-colors shadow-md';
                 playerControls.classList.add('hidden-view');
                 crowdControls.classList.remove('hidden-view');
                 streakWrap.classList.add('hidden-view');
                 bestWrap.classList.add('hidden-view');
             } else {
                 btn.innerText = 'Modo: Concursante (Racha)';
-                btn.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-purple-600/90 hover:bg-purple-500 text-white border border-purple-400/50 transition-colors shadow-md';
+                btn.className = 'px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl font-bold text-xs sm:text-sm bg-purple-600/90 hover:bg-purple-500 text-white border border-purple-400/50 transition-colors shadow-md';
                 crowdControls.classList.add('hidden-view');
                 playerControls.classList.remove('hidden-view');
                 streakWrap.classList.remove('hidden-view');
@@ -3832,30 +3999,30 @@
                 if (cardGameMode === 'crowd' || choice === 'reveal') {
                     if (isTie) {
                         vsBadge.innerText = '═';
-                        vsBadge.className = 'result-banner-pop text-5xl font-black text-yellow-400';
+                        vsBadge.className = 'result-banner-pop text-3xl sm:text-5xl font-black text-yellow-400';
                         nextFront.style.borderColor = '#facc15';
-                        banner.innerHTML = '<span class="result-banner-pop text-3xl font-black text-black bg-yellow-400 px-8 py-2 rounded-full shadow-lg">═ ¡EMPATE! TODOS SE SALVAN</span>';
+                        banner.innerHTML = '<span class="result-banner-pop text-sm sm:text-xl md:text-3xl font-black text-black bg-yellow-400 px-4 sm:px-8 py-1.5 sm:py-2 rounded-full shadow-lg">═ ¡EMPATE! TODOS SE SALVAN</span>';
                         playCasinoSound('tie');
                     } else if (isHigher) {
                         vsBadge.innerText = '▲';
-                        vsBadge.className = 'result-banner-pop text-5xl font-black text-emerald-400';
+                        vsBadge.className = 'result-banner-pop text-3xl sm:text-5xl font-black text-emerald-400';
                         nextFront.style.borderColor = '#22c55e';
-                        banner.innerHTML = '<span class="result-banner-pop text-3xl font-black text-white bg-emerald-600 px-8 py-2 rounded-full border-2 border-emerald-300 shadow-lg">▲ ¡MAYOR! (Brazos arriba siguen)</span>';
+                        banner.innerHTML = '<span class="result-banner-pop text-sm sm:text-xl md:text-3xl font-black text-white bg-emerald-600 px-4 sm:px-8 py-1.5 sm:py-2 rounded-full border-2 border-emerald-300 shadow-lg">▲ ¡MAYOR! (Brazos arriba siguen)</span>';
                         playCasinoSound('win');
                     } else {
                         vsBadge.innerText = '▼';
-                        vsBadge.className = 'result-banner-pop text-5xl font-black text-rose-400';
+                        vsBadge.className = 'result-banner-pop text-3xl sm:text-5xl font-black text-rose-400';
                         nextFront.style.borderColor = '#f43f5e';
-                        banner.innerHTML = '<span class="result-banner-pop text-3xl font-black text-white bg-rose-600 px-8 py-2 rounded-full border-2 border-rose-300 shadow-lg">▼ ¡MENOR! (Brazos cruzados siguen)</span>';
+                        banner.innerHTML = '<span class="result-banner-pop text-sm sm:text-xl md:text-3xl font-black text-white bg-rose-600 px-4 sm:px-8 py-1.5 sm:py-2 rounded-full border-2 border-rose-300 shadow-lg">▼ ¡MENOR! (Brazos cruzados siguen)</span>';
                         playCasinoSound('win');
                     }
                 } else {
                     const guessedRight = (choice === 'higher' && isHigher) || (choice === 'lower' && isLower);
                     if (isTie) {
                         vsBadge.innerText = '═';
-                        vsBadge.className = 'result-banner-pop text-5xl font-black text-yellow-400';
+                        vsBadge.className = 'result-banner-pop text-3xl sm:text-5xl font-black text-yellow-400';
                         nextFront.style.borderColor = '#facc15';
-                        banner.innerHTML = '<span class="result-banner-pop text-3xl font-black text-black bg-yellow-400 px-8 py-2 rounded-full shadow-lg">═ ¡EMPATE! ¡TE SALVAS!</span>';
+                        banner.innerHTML = '<span class="result-banner-pop text-sm sm:text-xl md:text-3xl font-black text-black bg-yellow-400 px-4 sm:px-8 py-1.5 sm:py-2 rounded-full shadow-lg">═ ¡EMPATE! ¡TE SALVAS!</span>';
                         playCasinoSound('tie');
                     } else if (guessedRight) {
                         cardStreak++;
@@ -3864,16 +4031,16 @@
                             try { localStorage.setItem(CARD_BEST_KEY, String(cardBestStreak)); } catch (e) {}
                         }
                         vsBadge.innerText = '✓';
-                        vsBadge.className = 'result-banner-pop text-5xl font-black text-emerald-400';
+                        vsBadge.className = 'result-banner-pop text-3xl sm:text-5xl font-black text-emerald-400';
                         nextFront.style.borderColor = '#22c55e';
-                        banner.innerHTML = `<span class="result-banner-pop text-3xl font-black text-white bg-emerald-600 px-8 py-2 rounded-full border-2 border-emerald-300 shadow-[0_0_30px_rgba(34,197,94,0.6)]">🔥 ¡ACIERTO! RACHA DE ${cardStreak}</span>`;
+                        banner.innerHTML = `<span class="result-banner-pop text-sm sm:text-xl md:text-3xl font-black text-white bg-emerald-600 px-4 sm:px-8 py-1.5 sm:py-2 rounded-full border-2 border-emerald-300 shadow-[0_0_30px_rgba(34,197,94,0.6)]">🔥 ¡ACIERTO! RACHA DE ${cardStreak}</span>`;
                         playCasinoSound('win');
                     } else {
                         cardStreak = 0;
                         vsBadge.innerText = '✕';
-                        vsBadge.className = 'result-banner-pop text-5xl font-black text-rose-500';
+                        vsBadge.className = 'result-banner-pop text-3xl sm:text-5xl font-black text-rose-500';
                         nextFront.style.borderColor = '#ef4444';
-                        banner.innerHTML = '<span class="result-banner-pop text-3xl font-black text-white bg-red-600 px-8 py-2 rounded-full border-2 border-red-300 shadow-[0_0_30px_rgba(239,68,68,0.6)]">💥 ¡FALLO! RACHA REINICIADA</span>';
+                        banner.innerHTML = '<span class="result-banner-pop text-sm sm:text-xl md:text-3xl font-black text-white bg-red-600 px-4 sm:px-8 py-1.5 sm:py-2 rounded-full border-2 border-red-300 shadow-[0_0_30px_rgba(239,68,68,0.6)]">💥 ¡FALLO! RACHA REINICIADA</span>';
                         playCasinoSound('lose');
                     }
                 }
@@ -3903,13 +4070,43 @@
                 next3d.style.transition = '';
 
                 vsBadge.innerText = 'VS';
-                vsBadge.className = 'text-4xl md:text-5xl font-black text-yellow-400 drop-shadow-lg';
+                vsBadge.className = 'text-2xl sm:text-4xl md:text-5xl font-black text-yellow-400 drop-shadow-lg';
 
                 renderCardHistory();
                 isCardAnimating = false;
                 setCardControlsDisabled(false);
             }, 1750);
         }
+
+        // ==========================================
+        // WAKE LOCK (EVITA QUE SE APAGUE LA PANTALLA EN MÓVIL/TABLET)
+        // ==========================================
+        let screenWakeLock = null;
+
+        async function requestScreenWakeLock() {
+            if (!('wakeLock' in navigator)) return;
+            try {
+                if (!screenWakeLock) {
+                    screenWakeLock = await navigator.wakeLock.request('screen');
+                    screenWakeLock.addEventListener('release', () => {
+                        screenWakeLock = null;
+                    });
+                }
+            } catch (e) { }
+        }
+
+        async function releaseScreenWakeLock() {
+            if (screenWakeLock) {
+                try { await screenWakeLock.release(); } catch (e) { }
+                screenWakeLock = null;
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && (isPlaying || isCinemaMode)) {
+                requestScreenWakeLock();
+            }
+        });
 
         // ==========================================
         // INICIALIZACIÓN
@@ -3931,6 +4128,9 @@
         });
 
         window.onresize = () => {
+            if (window.innerWidth >= 1024) {
+                closeSorteoDrawer();
+            }
             if (!document.getElementById('view-sorteo').classList.contains('hidden-view')) {
                 drawRoulette();
             }
